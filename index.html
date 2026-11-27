@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAULANGUE TECH </title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+:root{--blue:#0A1931;--blue2:#142F5A;--gold:#FFC107;--light:#F4F6FB;--green:#25D366}
+body{background:var(--light);color:#222;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none}
+/* TOPO */
+.topbar{position:fixed;top:0;left:0;right:0;height:64px;background:var(--blue);display:flex;align-items:center;justify-content:space-between;padding:0 14px;z-index:100;color:#fff}
+.left{display:flex;align-items:center;gap:12px}
+.menu-btn{font-size:26px;background:none;color:#fff}
+.logo-top{height:42px;width:42px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.brand b{font-size:17px;letter-spacing:.5px;display:block;line-height:1}
+.brand span{font-size:10px;color:var(--gold);letter-spacing:1px}
+.top-actions{display:flex;gap:8px}
+.btn{padding:9px 14px;border-radius:20px;font-weight:700;font-size:13px}
+.btn-gold{background:var(--gold);color:#111}
+.btn-white{background:#fff;color:var(--blue)}
+.btn-outline{background:transparent;color:#fff;border:1px solid #fff}
+/* SIDEBAR */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:150}
+.overlay.show{display:block}
+.sidebar{position:fixed;top:0;left:-300px;width:285px;height:100%;background:#fff;z-index:200;transition:.3s;overflow-y:auto;padding-bottom:30px;box-shadow:2px 0 20px rgba(0,0,0,.2)}
+.sidebar.open{left:0}
+.side-head{background:var(--blue);padding:18px;text-align:center;color:#fff}
+.side-head img{width:90px;height:90px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;background:#fff}
+.side-head h3{margin-top:8px;font-size:16px}
+.side-head p{font-size:11px;color:var(--gold)}
+.close-btn{position:absolute;right:10px;top:10px;background:var(--gold);width:30px;height:30px;border-radius:50%;font-weight:800}
+.group{border-bottom:1px solid #eee}
+.group-head{padding:14px 16px;display:flex;justify-content:space-between;font-weight:700;font-size:14px;cursor:pointer;background:#fff}
+.group-head:hover{background:#FFF8E1}
+.group-body{display:none;padding:0 0 10px 16px}
+.group.open .group-body{display:block}
+.group-body a{display:block;padding:9px 10px;font-size:13.5px;color:#333;border-radius:8px;margin:3px 8px 3px 0}
+.group-body a:hover{background:var(--light)}
+.badge{background:var(--gold);font-size:10px;padding:2px 7px;border-radius:10px;margin-left:4px}
+.progress-box{margin:14px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:14px;border-radius:14px}
+.progress-box h4{font-size:13px}
+.bar{height:8px;background:rgba(255,255,255,.3);border-radius:10px;margin:10px 0;overflow:hidden}
+.bar i{display:block;height:100%;width:35%;background:var(--gold);border-radius:10px}
+</style>
+</head>
+<body>
+<!-- TOPO -->
+<header class="topbar">
+  <div class="left">
+    <button class="menu-btn" onclick="toggleMenu()"></button>
+    <img src="logo.jpg" class="logo-top" alt="Naulangue Tech">
+    <div class="brand"><b>NAULANGUE TECH</b><span>.</span></div>
+  </div>
+  <div class="top-actions">
+    <button class="btn btn-gold" onclick="openModal('loginModal')">Entrar</button>
+    <button class="btn btn-white" onclick="openModal('registerModal')">Criar Conta</button>
+  </div>
+</header>
+<div style="height:64px"></div>
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+<!-- MENU LATERAL -->
+<aside class="sidebar" id="sidebar">
+  <div class="side-head">
+    <button class="close-btn" onclick="toggleMenu()"></button>
+    <img src="logo.jpg" alt="Logo">
+    <h3>NAULANGUE TECH</h3>
+    <p>LEARN ENGLISH. BUILD YOUR FUTURE.</p>
+  </div>
+
+  <div class="group open">
+    <div class="group-head" onclick="toggleGroup(this)"> INICIANTE <span></span></div>
+    <div class="group-body">
+      <a href="#" onclick="showSection('alfabeto')"> Alfabeto</a>
+      <a href="#" onclick="showSection('numeros')"> Números</a>
+      <a href="#" onclick="showSection('dialogo')"> Diálogo</a>
+      <a href="#" onclick="showSection('verbos')"> Verbos</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head" onclick="toggleGroup(this)"> CURSOS <span></span></div>
+    <div class="group-body">
+      <a href="#" onclick="openPay('Básico',10)"> Básico — 10 MT</a>
+      <a href="#" onclick="openPay('Intermediário',20)"> Intermediário — 20 MT</a>
+      <a href="#" onclick="openPay('Médio',30)"> Médio — 30 MT</a>
+      <a href="#" onclick="openPay('Avançado',40)"> Avançado — 40 MT</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head" onclick="toggleGroup(this)"> ÁREA DE TAREFAS <span></span></div>
+    <div class="group-body">
+      <a href="#" onclick="showSection('pratica')"> Aula Prática</a>
+      <a href="#" onclick="showSection('testes')"> Testes</a>
+      <a href="#" onclick="showSection('resultados')"> Resultados</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head" onclick="toggleGroup(this)"> PUBLICIDADE <span></span></div>
+    <div class="group-body">
+      <a href="#" onclick="showSection('novidades')"> Novidades / Fotos</a>
+      <a href="#" onclick="showSection('frases')"> Frases do dia a dia</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head" onclick="toggleGroup(this)"> APRENDER <span></span></div>
+    <div class="group-body">
+      <a href="#" onclick="showSection('oque')"> O que é inglês?</a>
+      <a href="#" onclick="showSection('aprender')"> O que vais aprender?</a>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head" onclick="toggleGroup(this)"> AJUDA <span></span></div>
+    <div class="group-body">
+      <a href="#"> Comentários</a>
+      <a href="#"> Conversas</a>
+      <a href="#" onclick="openModal('registerModal')"> Meu Perfil</a>
+    </div>
+  </div>
+
+  <div class="progress-box">
+    <h4> MEU PROGRESSO</h4>
+    <p style="font-size:12px;margin-top:6px">Aulas: 12 • Testes: 5 • Pontos: 350  3 dias seguidos</p>
+    <div class="bar"><i></i></div>
+    <button class="btn btn-gold" style="width:100%" onclick="showSection('progresso')">Ver Painel de Progresso</button>
+  </div>
+</aside>
+<main id="main">
+  <!-- HERO -->
+  <section style="background:linear-gradient(135deg,#0A1931,#142F5A);color:#fff;padding:28px 16px;text-align:center">
+    <img src="logo.jpg" style="width:110px;height:110px;border-radius:50%;border:4px solid #FFC107;object-fit:cover;background:#fff">
+    <h1 style="font-size:26px;margin:14px 0 6px;line-height:1.2">Learn English.<br><span style="color:#FFC107">Build Your Future.</span></h1>
+    <p style="font-size:14px;opacity:.9">Uma plataforma digital para ensinar inglês, cursos, exercícios, acompanhar estudantes e gerir conteúdos.</p>
+    <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-gold" onclick="openModal('registerModal')">Criar Conta Grátis </button>
+      <button class="btn btn-outline" onclick="openModal('loginModal')">Iniciar Sessão</button>
+    </div>
+    <p style="margin-top:12px;font-size:12px"> 3 aulas grátis do Básico • Sem compromisso</p>
+  </section>
+
+  <!-- CURSOS -->
+  <section style="padding:18px 14px">
+    <h2 style="font-size:18px"> Cursos Disponíveis</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+      <div style="background:#fff;padding:14px;border-radius:14px;border-top:4px solid #4CAF50"><b> Básico</b><p style="font-size:12px;color:#666;margin:6px 0">Alfabeto, números, saudações</p><b style="color:#0A1931">10 MT</b><br><button class="btn btn-gold" style="margin-top:8px;width:100%" onclick="openPay('Básico',10)">Comprar</button></div>
+      <div style="background:#fff;padding:14px;border-radius:14px;border-top:4px solid #2196F3"><b> Intermediário</b><p style="font-size:12px;color:#666;margin:6px 0">Frases, verbos, diálogo</p><b>20 MT</b><br><button class="btn btn-gold" style="margin-top:8px;width:100%" onclick="openPay('Intermediário',20)">Comprar</button></div>
+      <div style="background:#fff;padding:14px;border-radius:14px;border-top:4px solid #FF9800"><b> Médio</b><p style="font-size:12px;color:#666;margin:6px 0">Conversação, gramática</p><b>30 MT</b><br><button class="btn btn-gold" style="margin-top:8px;width:100%" onclick="openPay('Médio',30)">Comprar</button></div>
+      <div style="background:#fff;padding:14px;border-radius:14px;border-top:4px solid #F44336"><b> Avançado</b><p style="font-size:12px;color:#666;margin:6px 0">Fluência, debates, escrita</p><b>40 MT</b><br><button class="btn btn-gold" style="margin-top:8px;width:100%" onclick="openPay('Avançado',40)">Comprar</button></div>
+    </div>
+  </section>
+
+  <!-- FRASES -->
+  <section style="padding:0 14px 18px">
+    <h2 style="font-size:18px"> Frases do Dia a Dia</h2>
+    <div id="frasesList" style="margin-top:12px"></div>
+  </section>
+
+  <!-- PUBLICAÇÕES -->
+  <section style="padding:0 14px 18px">
+    <h2 style="font-size:18px"> Publicações Recentes</h2>
+    <div id="posts" style="margin-top:12px"></div>
+  </section>
+
+  <!-- AULA PRÁTICA -->
+  <section id="pratica" style="padding:0 14px 20px">
+    <div style="background:#fff;padding:16px;border-radius:16px">
+      <h2> Aula Prática - Tradução</h2>
+      <p style="font-size:13px;color:#666;margin:6px 0">Traduz para português e o sistema corrige automaticamente.</p>
+      <div id="quiz"></div>
+      <button class="btn btn-gold" style="width:100%;margin-top:10px" onclick="corrigir()">Corrigir e Ver Nota</button>
+      <div id="resultado" style="margin-top:12px;font-weight:700"></div>
+    </div>
+  </section>
+</main>
+<!-- MODAL BASE STYLE -->
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#fff;width:100%;max-width:420px;border-radius:18px;padding:20px;max-height:90vh;overflow-y:auto}
+.modal-box h2{font-size:19px;margin-bottom:4px}
+.modal-box p{font-size:13px;color:#666}
+.inp{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:12px;margin-top:10px;font-size:14px}
+.btn-full{width:100%;padding:12px;border-radius:12px;font-weight:700;margin-top:12px}
+.btn-google{background:#fff;border:1.5px solid #ddd;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-fb{background:#1877F2;color:#fff}
+.pay-opt{border:2px solid #eee;border-radius:12px;padding:12px;margin-top:10px;cursor:pointer;display:flex;justify-content:space-between}
+.pay-opt.active{border-color:#FFC107;background:#FFF8E1}
+</style>
+
+<!-- LOGIN -->
+<div class="modal" id="loginModal"><div class="modal-box">
+  <h2>Bem-vindo de volta </h2><p>Entra para continuar a aprender.</p>
+  <button class="btn-full btn-google" onclick="alert('Google - ligar no Supabase Auth')">G Continuar com Google</button>
+  <button class="btn-full btn-fb" onclick="alert('Facebook - ligar no Supabase Auth')">f Continuar com Facebook</button>
+  <p style="text-align:center;margin:14px 0;color:#999">— ou com e-mail —</p>
+  <input class="inp" placeholder="E-mail"><input class="inp" type="password" placeholder="Palavra-passe">
+  <button class="btn-full" style="background:#0A1931;color:#fff" onclick="alert('Login - ligar Supabase')">Entrar</button>
+  <p style="text-align:center;margin-top:12px"><a href="#" style="color:#142F5A;font-weight:700">Recuperar palavra-passe</a> • <a href="#" onclick="closeAll();openModal('registerModal')">Criar conta</a></p>
+  <button class="btn-full" style="background:#eee" onclick="closeAll()">Fechar</button>
+</div></div>
+
+<!-- REGISTO -->
+<div class="modal" id="registerModal"><div class="modal-box">
+  <h2>Criar Conta Grátis </h2><p>Nome completo, número, e-mail e palavra-passe.</p>
+  <button class="btn-full btn-google">G Continuar com Google</button>
+  <button class="btn-full btn-fb">f Continuar com Facebook</button>
+  <input class="inp" id="nome" placeholder="Nome completo">
+  <input class="inp" placeholder="Número de telefone - ex: 856661893">
+  <input class="inp" placeholder="E-mail">
+  <input class="inp" type="password" placeholder="Criar palavra-passe">
+  <button class="btn-full" style="background:#FFC107" onclick="alert('Conta criada! - ligar Supabase Auth')">Criar Conta</button>
+  <button class="btn-full" style="background:#eee" onclick="closeAll()">Fechar</button>
+</div></div>
+
+<!-- PAGAMENTO -->
+<div class="modal" id="payModal"><div class="modal-box">
+  <h2 id="payTitle">Comprar Curso</h2>
+  <p>Beneficiário: <b>Adriano Naulange</b></p>
+  <div class="pay-opt active" id="optMpesa" onclick="selectPay('mpesa')"><span><b> M-Pesa</b><br><small>856 661 893</small></span><span></span></div>
+  <div class="pay-opt" id="optEmola" onclick="selectPay('emola')"><span><b> e-Mola</b><br><small>862 428 830</small></span><span></span></div>
+  <input class="inp" id="payPhone" placeholder="O teu número - ex: 84xxxxxxx">
+  <p style="margin-top:10px">1. Escolhes o curso<br>2. Escolhes M-Pesa ou e-Mola<br>3. Recebes solicitação<br>4. Curso desbloqueado automaticamente*</p>
+  <p style="font-size:11px;color:#999">*Necessita integração oficial para confirmação automática. Por agora confirmação manual pelo Admin.</p>
+  <button class="btn-full" style="background:#25D366;color:#fff" onclick="confirmPay()">Pagar Agora</button>
+  <button class="btn-full" style="background:#eee" onclick="closeAll()">Cancelar</button>
+</div></div>
+<script>
+// MENU
+function toggleMenu(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('overlay').classList.toggle('show')}
+function toggleGroup(el){el.parentElement.classList.toggle('open')}
+function openModal(id){closeAll();document.getElementById(id).classList.add('show')}
+function closeAll(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
+function showSection(s){toggleMenu();alert('Abrir secção: '+s+' - ligar ao Supabase / páginas');window.scrollTo({top:0,behavior:'smooth'})}
+
+// FRASES - 10 frases do teu plano
+const frases=[
+ {en:"Thank you",pt:"obrigado"},
+ {en:"Good night",pt:"boa noite"},
+ {en:"I love English",pt:"eu amo inglês"},
+ {en:"Where are you from?",pt:"de onde és?"},
+ {en:"See you tomorrow",pt:"até amanhã"},
+ {en:"Welcome to school",pt:"bem-vindo à escola"},
+ {en:"Good morning",pt:"bom dia"},
+ {en:"How are you?",pt:"como estás?"},
+ {en:"My name is Adriano",pt:"o meu nome é adriano"},
+ {en:"I am a student",pt:"eu sou estudante"}
+];
+let quizFrases = frases.slice(0,5);
+document.getElementById('frasesList').innerHTML = frases.slice(0,4).map(f=>`<div style="background:#fff;padding:12px;border-radius:12px;margin-top:8px;display:flex;justify-content:space-between"><span><b>${f.en}</b><br><small style="color:#666">${f.pt}</small></span><button onclick="alert('${f.en}')" style="background:#FFF8E1;border-radius:50%;width:36px;height:36px"></button></div>`).join('');
+document.getElementById('quiz').innerHTML = quizFrases.map((f,i)=>`<div style="margin-top:12px"><b>${i+1}. ${f.en}</b><input class="inp" id="ans${i}" placeholder="Escreve a tradução em português..."></div>`).join('');
+function corrigir(){
+  let certas=0; let html='';
+  quizFrases.forEach((f,i)=>{
+    let v=document.getElementById('ans'+i).value.trim().toLowerCase();
+    let ok = v.includes(f.pt.split(' ')[0]) || f.pt.includes(v);
+    if(ok) certas++;
+    html+=`<div style="margin-top:6px;font-size:13px">${ok?'':''} ${f.en}  <b>${f.pt}</b> ${ok?'':'| Tu: '+v}</div>`;
+  });
+  let nota = Math.round((certas/quizFrases.length)*20);
+  document.getElementById('resultado').innerHTML = `Nota: ${nota}/20 - Certas: ${certas}/${quizFrases.length}<br>${html}<p style="font-size:12px;font-weight:400">Resultado guardado no teu perfil (ligar Supabase).</p>`;
+}
+
+// PUBLICAÇÕES EXEMPLO
+document.getElementById('posts').innerHTML = [
+ {t:"Como cumprimentar em inglês",img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600",d:"Aprende Good morning, Good afternoon, Good evening..."},
+ {t:"5 Verbos que tens de saber",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600",d:"To be, To have, To go, To do, To speak..."},
+ {t:"Frases para o dia a dia",img:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600",d:"Thank you, Please, Excuse me..."}
+].map(p=>`<div style="background:#fff;border-radius:14px;overflow:hidden;margin-top:12px" onclick="alert('Abrir publicação: ${p.t}')"><img src="${p.img}" style="width:100%;height:180px;object-fit:cover"><div style="padding:12px"><b>${p.t}</b><p style="font-size:13px;color:#666">${p.d}</p><span style="color:#142F5A;font-weight:700;font-size:13px">Ler matéria </span></div></div>`).join('');
+
+// PAGAMENTO
+let cursoAtual={nome:'Básico',preco:10}; let metodo='mpesa';
+function openPay(nome,preco){cursoAtual={nome,preco};document.getElementById('payTitle').innerText=`Comprar ${nome} - ${preco} MT`;openModal('payModal')}
+function selectPay(m){metodo=m;document.getElementById('optMpesa').classList.toggle('active',m==='mpesa');document.getElementById('optEmola').classList.toggle('active',m==='emola')}
+function confirmPay(){let tel=document.getElementById('payPhone').value;if(!tel){alert('Escreve o teu número');return}alert(`Pedido enviado! ${cursoAtual.nome} - ${cursoAtual.preco} MT via ${metodo==='mpesa'?'M-Pesa 856 661 893':'e-Mola 862 428 830'}\nNúmero: ${tel}\nAguarda confirmação. Beneficiário: Adriano Naulange`);closeAll()}
+</script>
+</body>
+</html>
