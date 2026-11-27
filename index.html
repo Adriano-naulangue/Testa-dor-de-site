@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naulangue Tech - Learn English like Duolingo</title>
+<title>Naulangue Tech - Aprenda English da forma fácil, sem sair de casa</title>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',sans-serif}
@@ -11,11 +11,14 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
 .screen{display:none;padding:16px;animation:fade .3s}.screen.show{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.logo{display:flex;gap:8px;align-items:center}
+.logo-icon{width:42px;height:42px;background:#1CB0F6;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:15px}
+.logo-icon span{position:absolute;bottom:-6px;right:-6px;background:#FFC800;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff}
 .pill{display:flex;gap:4px;align-items:center;font-weight:900;font-size:14px}
 .pill.red{color:#FF4B4B}.pill.blue{color:#1CB0F6}.pill.orange{color:#FF9600}
-.btn-green{background:#58CC02;color:#fff;border:none;padding:14px;border-radius:16px;font-weight:900;width:100%;font-size:16px;box-shadow:0 4px 0 #46A302;cursor:pointer}
-.btn-green:active{transform:translateY(3px);box-shadow:0 1px 0 #46A302}
+.btn-green{background:#58CC02;color:#fff;border:none;padding:15px;border-radius:16px;font-weight:900;width:100%;font-size:16px;box-shadow:0 4px 0 #46A302;cursor:pointer}
 .btn-blue{background:#1CB0F6;color:#fff;border:none;padding:14px;border-radius:16px;font-weight:900;width:100%;font-size:15px;box-shadow:0 4px 0 #1899D6;cursor:pointer}
+.btn-white{background:#fff;color:#1CB0F6;border:2px solid #E5E5E5;padding:13px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;box-shadow:0 4px 0 #E5E5E5}
 .opt{border:2px solid #E5E5E5;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:800;display:flex;gap:10px;align-items:center;background:#fff}
 .opt.active{border-color:#1CB0F6;background:#DDF4FF;color:#1CB0F6}
 .opt.correct{border-color:#58CC02;background:#D7FFB8;color:#58A302}
@@ -24,107 +27,132 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:2px solid #E5E5E5;z-index:100}
 .bottom button{background:none;border:none;font-size:11px;font-weight:900;color:#AFAFAF;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .bottom button.active{color:#1CB0F6}.bottom button span{font-size:22px}
-.path{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0}
+.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0}
 .lesson-btn{width:68px;height:60px;border-radius:50%;border:none;font-size:26px;cursor:pointer;color:#fff;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.2);position:relative}
-.lesson-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .lesson-btn.green{background:#58CC02}.lesson-btn.gold{background:#FFC800}.lesson-btn.blue{background:#1CB0F6}.lesson-btn.gray{background:#E5E5E5;color:#AFAFAF;box-shadow:0 6px 0 #C7C7C7}
-.crown{position:absolute;top:-10px;right:-6px;background:#FFC800;color:#fff;font-size:11px;padding:2px 6px;border-radius:10px;border:2px solid #fff}
-.progress{height:16px;background:#E5E5E5;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#58CC02;width:0%;transition:.4s;border-radius:20px}
+.progress{height:16px;background:#E5E5E5;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#58CC02;width:0%;transition:.4s}
 .league-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.badge{background:#FFF3CD;color:#856404;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:900}
 </style>
 </head>
 <body>
-<!-- HOME -->
-<div id="scr-home" class="screen show">
+<!-- LANDING - NAULANGUE TECH -->
+<div id="scr-landing" class="screen show">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="logo"><div class="logo-icon">NT<span>📖</span></div><div><b style="color:#1CB0F6;font-size:16px;line-height:1">NAULANGUE<br>TECH</b><br><small style="font-size:9px;color:#888;font-weight:900">NAULANGUETECH.CO.MZ</small></div></div>
+    <span class="badge">🇲🇿 MOÇAMBIQUE</span>
+  </div>
+
+  <div style="text-align:center;padding:22px 0 10px">
+    <div style="font-size:64px">📖</div>
+    <h1 style="font-size:29px;line-height:1.15;color:#3C3C3C">Aprenda English<br>da forma fácil,<br><span style="color:#1CB0F6">sem sair de casa</span></h1>
+    <p style="color:#888;font-size:14px;margin-top:10px;line-height:1.5">A escola de Inglês feita para moçambicanos.<br>5 minutos por dia, no teu telefone.<br>Do zero até falares com confiança.</p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
+      <span style="background:#E8F7FF;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;color:#1CB0F6">⭐ 4.9 - 2.300 alunos</span>
+      <span style="background:#E8FFD6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;color:#58A302">✅ 100% Online</span>
+    </div>
+  </div>
+
+  <button class="btn-green" onclick="show('home')">COMEÇAR GRÁTIS AGORA →</button>
+  <button class="btn-white" style="margin-top:10px" onclick="show('home')">JÁ TENHO CONTA - ENTRAR</button>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;text-align:center">
+    <div class="card"><div style="font-size:26px">🎮</div><b style="font-size:12px">Como um jogo</b><br><small style="color:#888;font-size:11px">XP, Ligas, Streak</small></div>
+    <div class="card"><div style="font-size:26px">🗣️</div><b style="font-size:12px">Fala de verdade</b><br><small style="color:#888;font-size:11px">Speaking + Listening</small></div>
+    <div class="card"><div style="font-size:26px">📱</div><b style="font-size:12px">Sem sair de casa</b><br><small style="color:#888;font-size:11px">No telefone</small></div>
+  </div>
+
+  <div class="card" style="margin-top:14px;background:#FFF9E6;border-color:#FFC800">
+    <b>🎯 O que vais aprender?</b>
+    <p style="font-size:13px;margin-top:8px;line-height:1.9">✅ Unit 1 - Greetings: Hello, Good morning, How are you?<br>✅ Unit 2 - Family: Father, Mother, Brother, Sister<br>✅ Unit 3 - Numbers & Colors: One, Two, Red, Blue<br>✅ Unit 4 - Daily Life: I go to school, I eat rice<br>✅ Unit 5 - Job Interview: Fala Inglês para emprego</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <b>💬 O que dizem os alunos:</b>
+    <p style="font-size:13px;margin-top:8px;font-style:italic">"Eu não sabia nada. Em 2 semanas já consigo cumprimentar em Inglês. Melhor que Duolingo porque é para nós."<br><small style="color:#1CB0F6;font-weight:900">- Maria S., Maputo</small></p>
+    <p style="font-size:13px;margin-top:10px;font-style:italic">"Aprendo no chapa, 5 minutos por dia. O streak não me deixa desistir."<br><small style="color:#1CB0F6;font-weight:900">- João M., Matola</small></p>
+  </div>
+
+  <div style="text-align:center;margin-top:16px">
+    <p style="font-size:12px;color:#888">🌐 www.naulanguetech.co.mz<br>📱 WhatsApp: +258 84 000 0000<br>📧 info@naulanguetech.co.mz</p>
+  </div>
+</div>
+
+<!-- HOME APP -->
+<div id="scr-home" class="screen">
   <div class="top">
-    <div style="display:flex;gap:10px;align-items:center"><span style="font-size:26px">🇺🇸</span><b style="color:#1CB0F6;font-size:15px">ENGLISH ▾</b></div>
-    <div style="display:flex;gap:12px"><span class="pill orange">🔥 <span id="streakTop">7</span></span><span class="pill blue">💎 <span id="gemsTop">120</span></span><span class="pill red">❤️ <span id="heartsTop">5</span></span></div>
+    <div class="logo"><div class="logo-icon" style="width:36px;height:36px;font-size:13px">NT<span>📖</span></div><b style="color:#1CB0F6;font-size:14px">ENGLISH ▾</b></div>
+    <div style="display:flex;gap:10px"><span class="pill orange">🔥 <span id="streakTop">7</span></span><span class="pill blue">💎 120</span><span class="pill red">❤️ <span id="heartsTop">5</span></span></div>
   </div>
   <div style="background:#1CB0F6;color:#fff;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center">
-    <div><b>Unit 1, Lesson 1</b><br><small>Greetings in English</small></div><span style="font-size:28px">👋</span>
+    <div><b>Unit 1, Lesson 1</b><br><small>Greetings - Cumprimentos</small></div><span style="font-size:28px">👋</span>
   </div>
   <div class="path">
-    <div style="position:relative"><button class="lesson-btn gold" onclick="startLesson()">⭐<span class="crown">👑</span></button><div style="text-align:center;font-size:11px;font-weight:900;margin-top:6px">START HERE</div></div>
+    <div><button class="lesson-btn gold" onclick="startLesson()">⭐</button><div style="text-align:center;font-size:11px;font-weight:900;margin-top:6px">COMEÇA AQUI</div></div>
     <div style="transform:translateX(-45px)"><button class="lesson-btn green" onclick="startLesson()">👋</button></div>
     <div style="transform:translateX(40px)"><button class="lesson-btn green" onclick="startLesson()">💬</button></div>
     <div style="transform:translateX(-20px)"><button class="lesson-btn blue" onclick="startLesson()">🎧</button></div>
-    <div style="transform:translateX(50px)"><button class="lesson-btn gray" onclick="alert('🔒 Complete the previous lesson to unlock!')">🔒</button></div>
-    <div style="transform:translateX(-40px)"><button class="lesson-btn gray">🔒</button></div>
-    <div style="transform:translateX(10px)"><button class="lesson-btn gray">🏆</button></div>
+    <div style="transform:translateX(50px)"><button class="lesson-btn gray">🔒</button></div>
   </div>
   <div class="card" style="background:#FFF9E6;border-color:#FFC800">
-    <b>🦁 Nau says:</b><p style="font-size:13px;margin-top:6px">Hey boss! Don't lose your streak today! Do 1 English lesson and keep your 7 days of fire! 🔥</p>
-    <button class="btn-green" style="margin-top:12px" onclick="startLesson()">CONTINUE →</button>
+    <b>📖 NT diz:</b><p style="font-size:13px;margin-top:6px">Hey boss! Aprenda English da forma fácil, sem sair de casa. Faz 1 lição hoje e mantém o teu streak! 🔥</p>
+    <button class="btn-green" style="margin-top:12px" onclick="startLesson()">CONTINUAR →</button>
   </div>
 </div>
 
-<!-- LESSON -->
+<!-- LESSON + WIN -->
 <div id="scr-lesson" class="screen">
   <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px;cursor:pointer" onclick="show('home')">✕</span><div class="progress" style="flex:1"><div id="bar"></div></div><span class="pill red">❤️ <span id="heartsLesson">5</span></span></div>
   <p style="font-size:13px;color:#AFAFAF;margin-top:18px;font-weight:900">TRANSLATE THIS</p>
-  <h2 id="qText" style="font-size:23px;color:#3C3C3C;margin:10px 0;line-height:1.3">How do you say "Bom dia" in English?</h2>
+  <h2 id="qText" style="font-size:23px;color:#3C3C3C;margin:10px 0">How do you say "Bom dia" in English?</h2>
   <div id="options"></div>
   <div id="feedback" style="display:none;margin-top:14px;padding:14px;border-radius:16px;font-weight:900"></div>
-  <button id="checkBtn" class="btn-green" style="margin-top:18px" onclick="checkAnswer()">CHECK</button>
+  <button id="checkBtn" class="btn-green" style="margin-top:18px" onclick="checkAnswer()">VERIFICAR</button>
 </div>
-
-<!-- WIN -->
 <div id="scr-win" class="screen">
   <div style="text-align:center;padding:20px 0">
-    <div style="font-size:90px">🎉</div>
-    <h1 style="color:#FFC800;font-size:28px">Lesson Complete!</h1>
+    <div style="font-size:90px">🎉</div><h1 style="color:#FFC800;font-size:28px">Lesson Complete!</h1>
     <p style="font-weight:800;color:#888;margin-top:8px">You are amazing, boss!</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0">
       <div class="card"><small style="color:#FF9600;font-weight:900">TOTAL XP</small><h2 style="color:#FF9600">+<span id="xpWin">40</span> XP</h2></div>
-      <div class="card"><small style="color:#1CB0F6;font-weight:900">STREAK</small><h2 style="color:#1CB0F6">🔥 8 days</h2></div>
-      <div class="card"><small style="color:#58CC02;font-weight:900">ACCURACY</small><h2 style="color:#58CC02" id="accWin">100%</h2></div>
-      <div class="card"><small style="color:#FF4B4B;font-weight:900">HEARTS</small><h2 style="color:#FF4B4B" id="heartsWin">❤️ 5</h2></div>
+      <div class="card"><small style="color:#1CB0F6;font-weight:900">STREAK</small><h2 style="color:#1CB0F6">🔥 8 dias</h2></div>
+      <div class="card"><small style="color:#58CC02;font-weight:900">PRECISÃO</small><h2 style="color:#58CC02" id="accWin">100%</h2></div>
+      <div class="card"><small style="color:#FF4B4B;font-weight:900">CORAÇÕES</small><h2 style="color:#FF4B4B" id="heartsWin">❤️ 5</h2></div>
     </div>
-    <button class="btn-green" onclick="show('home')">CONTINUE →</button>
-    <button class="btn-blue" style="margin-top:10px;background:#fff;color:#1CB0F6;box-shadow:0 4px 0 #E5E5E5;border:2px solid #E5E5E5" onclick="startLesson()">PRACTICE AGAIN</button>
+    <button class="btn-green" onclick="show('home')">CONTINUAR →</button>
   </div>
 </div>
-<!-- LEAGUE -->
 <div id="scr-league" class="screen">
-  <div class="top"><b style="font-size:18px">🏆 Bronze League</b><span class="pill orange">🔥 7</span></div>
-  <p style="font-size:13px;color:#888">Finish in the top 10 to move up to Silver!</p>
+  <div class="top"><b style="font-size:18px">🏆 Liga Bronze - English</b><span class="pill orange">🔥 7</span></div>
+  <p style="font-size:13px;color:#888">Termina nos 10 primeiros para subir para Prata!</p>
   <div class="card" style="margin-top:14px">
     <div class="league-row"><span>🥇</span><img src="https://i.pravatar.cc/60?img=12" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>Maria S.</b><br><small style="color:#888">Maputo</small></div><b style="color:#FF9600">1,240 XP</b></div>
-    <div class="league-row" style="background:#DDF4FF;border-radius:12px;padding:12px"><span>🥈</span><img src="https://i.pravatar.cc/60?img=47" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>You - The Big Boss</b><br><small style="color:#1CB0F6">Matola • You</small></div><b style="color:#1CB0F6">980 XP</b></div>
+    <div class="league-row" style="background:#DDF4FF;border-radius:12px;padding:12px"><span>🥈</span><img src="https://i.pravatar.cc/60?img=47" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>Tu - O Grande Boss</b><br><small style="color:#1CB0F6">Matola • Tu</small></div><b style="color:#1CB0F6">980 XP</b></div>
     <div class="league-row"><span>🥉</span><img src="https://i.pravatar.cc/60?img=32" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>João M.</b><br><small style="color:#888">Beira</small></div><b>850 XP</b></div>
-    <div class="league-row"><span>4</span><img src="https://i.pravatar.cc/60?img=5" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>Ana C.</b><br><small style="color:#888">Nampula</small></div><b>720 XP</b></div>
-    <div class="league-row"><span>5</span><img src="https://i.pravatar.cc/60?img=8" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>Carlos D.</b><br><small style="color:#888">Chimoio</small></div><b>640 XP</b></div>
   </div>
-  <p style="text-align:center;font-size:12px;color:#888;margin-top:10px">Ends in 2 days • Top 10 move up</p>
 </div>
-
-<!-- PROFILE -->
 <div id="scr-profile" class="screen">
-  <div style="text-align:center;padding:10px 0"><img src="https://i.pravatar.cc/120?img=47" style="width:90px;height:90px;border-radius:50%;border:4px solid #1CB0F6"><h2 style="font-size:20px;margin-top:8px">THE BIG BOSS</h2><p style="color:#888;font-size:13px">@boss_naulangue • Matola, Mozambique</p><div style="display:flex;justify-content:center;gap:10px;margin-top:10px"><span class="pill orange">🔥 7 days</span><span class="pill blue">💎 120</span><span class="pill red">❤️ 5</span></div></div>
+  <div style="text-align:center;padding:10px 0"><div class="logo-icon" style="width:80px;height:80px;font-size:28px;margin:0 auto">NT<span style="width:28px;height:28px;font-size:14px">📖</span></div><h2 style="font-size:20px;margin-top:10px">O GRANDE BOSS</h2><p style="color:#888;font-size:13px">@boss_naulangue • Matola, Moçambique</p><p style="font-size:12px;color:#1CB0F6;font-weight:900">naulanguetech.co.mz</p></div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-    <div class="card" style="text-align:center"><h2 style="color:#FF9600">1,240 XP</h2><small>TOTAL XP</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#58CC02">12 Lessons</h2><small>COMPLETED</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#1CB0F6">English</h2><small>CURRENT LANGUAGE</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#CE82FF">Bronze</h2><small>CURRENT LEAGUE</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#FF9600">1,240 XP</h2><small>XP TOTAL</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#58CC02">12 Lições</h2><small>ENGLISH</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#1CB0F6">English</h2><small>ÚNICA LÍNGUA</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#CE82FF">Bronze</h2><small>LIGA</small></div>
   </div>
-  <div class="card" style="margin-top:14px"><b>🌍 My Languages</b><p style="font-size:13px;margin-top:8px;line-height:2">🇺🇸 English - Level 2 • 60%<br>🇫🇷 French - Level 1 • 20%<br>🇲🇿 Changana - Locked 🔒<br>🇵🇹 Portuguese - Locked 🔒</p></div>
-  <button class="btn-green" style="margin-top:14px" onclick="show('home')">KEEP LEARNING →</button>
+  <div class="card" style="margin-top:14px"><b>📖 Meu Progresso em English</b><p style="font-size:13px;margin-top:8px;line-height:2">✅ Unit 1 - Greetings - 100%<br>🔥 Unit 2 - Family - 60%<br>🔒 Unit 3 - Numbers & Colors - Bloqueado<br>🔒 Unit 4 - Daily Life - Bloqueado</p></div>
 </div>
-
-<!-- MISSIONS -->
 <div id="scr-missions" class="screen">
-  <div class="top"><b style="font-size:18px">🎯 Daily Quests</b><span>📅 Today</span></div>
-  <div class="card"><b>🔥 Keep your streak</b><p style="font-size:13px;color:#888">Do 1 lesson today</p><div class="progress" style="margin-top:8px"><div style="width:100%"></div></div><p style="font-size:12px;color:#58CC02;font-weight:900;margin-top:6px">✅ DONE +10 XP</p></div>
-  <div class="card" style="margin-top:12px"><b>⭐ Earn 50 XP</b><p style="font-size:13px;color:#888">Complete lessons today</p><div class="progress" style="margin-top:8px"><div style="width:60%"></div></div><p style="font-size:12px;color:#888;margin-top:6px">30 / 50 XP</p></div>
-  <div class="card" style="margin-top:12px"><b>❤️ No mistakes</b><p style="font-size:13px;color:#888">Finish a lesson without losing a heart</p><div class="progress" style="margin-top:8px"><div style="width:0%"></div></div><p style="font-size:12px;color:#888;margin-top:6px">Reward: 💎 +20 gems</p></div>
+  <div class="top"><b style="font-size:18px">🎯 Missões Diárias</b><span>📅 Hoje</span></div>
+  <div class="card"><b>🔥 Mantém o streak</b><p style="font-size:13px;color:#888">Faz 1 lição de English hoje</p><div class="progress" style="margin-top:8px"><div style="width:100%"></div></div><p style="font-size:12px;color:#58CC02;font-weight:900;margin-top:6px">✅ CONCLUÍDA +10 XP</p></div>
+  <div class="card" style="margin-top:12px"><b>⭐ Ganha 50 XP</b><p style="font-size:13px;color:#888">Completa lições de English</p><div class="progress" style="margin-top:8px"><div style="width:60%"></div></div><p style="font-size:12px;color:#888;margin-top:6px">30 / 50 XP</p></div>
 </div>
 <nav class="bottom">
-  <button id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Learn</button>
-  <button id="nav-league" onclick="show('league')"><span>🏆</span>Leagues</button>
-  <button id="nav-missions" onclick="show('missions')"><span>🎯</span>Quests</button>
-  <button id="nav-profile" onclick="show('profile')"><span>👤</span>Profile</button>
+  <button onclick="show('landing')"><span>📖</span>Início</button>
+  <button id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Aprender</button>
+  <button id="nav-league" onclick="show('league')"><span>🏆</span>Ligas</button>
+  <button id="nav-missions" onclick="show('missions')"><span>🎯</span>Missões</button>
+  <button id="nav-profile" onclick="show('profile')"><span>👤</span>Perfil</button>
 </nav>
-
 <script>
 let hearts=5, xp=0, qIndex=0, selected=null, correctCount=0;
 let questions=[
@@ -139,70 +167,28 @@ function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
   document.getElementById('scr-'+id).classList.add('show');
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
-  let n = id==='home'?'nav-home': id==='league'?'nav-league': id==='missions'?'nav-missions': id==='profile'?'nav-profile': null;
-  if(n) document.getElementById(n).classList.add('active');
   window.scrollTo({top:0});
 }
-function startLesson(){
-  qIndex=0; hearts=5; xp=0; correctCount=0;
-  updateHearts(); show('lesson'); renderQ();
-}
-function updateHearts(){
-  document.getElementById('heartsTop').innerText=hearts;
-  document.getElementById('heartsLesson').innerText=hearts;
-}
+function startLesson(){ qIndex=0; hearts=5; xp=0; correctCount=0; updateHearts(); show('lesson'); renderQ(); }
+function updateHearts(){ document.getElementById('heartsTop').innerText=hearts; document.getElementById('heartsLesson').innerText=hearts; }
 function renderQ(){
   let cur=questions[qIndex];
   document.getElementById('qText').innerText=cur.q;
   document.getElementById('bar').style.width=((qIndex/questions.length)*100)+'%';
-  let html='';
-  cur.opts.forEach((o,i)=>{ html+=`<div class="opt" onclick="selectOpt(this,${i})"><span style="width:28px;height:28px;border:2px solid #E5E5E5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px">${['A','B','C','D'][i]}</span> ${o}</div>`; });
+  let html=''; cur.opts.forEach((o,i)=>{ html+=`<div class="opt" onclick="selectOpt(this,${i})"><span style="width:28px;height:28px;border:2px solid #E5E5E5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px">${['A','B','C','D'][i]}</span> ${o}</div>`; });
   document.getElementById('options').innerHTML=html;
   document.getElementById('feedback').style.display='none';
-  document.getElementById('checkBtn').innerText='CHECK';
-  document.getElementById('checkBtn').onclick=checkAnswer;
-  selected=null;
+  document.getElementById('checkBtn').innerText='VERIFICAR'; document.getElementById('checkBtn').onclick=checkAnswer; selected=null;
 }
-function selectOpt(el,i){
-  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));
-  el.classList.add('active'); selected=i;
-}
+function selectOpt(el,i){ document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); selected=i; }
 function checkAnswer(){
-  if(selected===null) return alert('Choose an answer first, boss!');
-  let cur=questions[qIndex];
-  let opts=document.querySelectorAll('.opt');
-  let fb=document.getElementById('feedback');
-  if(selected===cur.ans){
-    opts[selected].classList.add('correct');
-    fb.style.display='block'; fb.style.background='#D7FFB8'; fb.style.color='#58A302';
-    fb.innerText='✅ Correct! +10 XP - Well done!';
-    xp+=10; correctCount++;
-  } else {
-    opts[selected].classList.add('wrong'); opts[cur.ans].classList.add('correct');
-    hearts--; updateHearts();
-    fb.style.display='block'; fb.style.background='#FFD7D7'; fb.style.color='#FF4B4B';
-    fb.innerText='❌ Wrong! Correct answer: '+cur.opts[cur.ans]+' - You lose 1 heart';
-    if(hearts<=0){
-      setTimeout(()=>{ alert('😢 You are out of hearts! Come back tomorrow.'); show('home'); },800);
-      return;
-    }
-  }
-  document.getElementById('checkBtn').innerText='CONTINUE →';
-  document.getElementById('checkBtn').onclick=nextQ;
+  if(selected===null) return alert('Escolhe uma resposta primeiro, boss!');
+  let cur=questions[qIndex]; let opts=document.querySelectorAll('.opt'); let fb=document.getElementById('feedback');
+  if(selected===cur.ans){ opts[selected].classList.add('correct'); fb.style.display='block'; fb.style.background='#D7FFB8'; fb.style.color='#58A302'; fb.innerText='✅ Correct! +10 XP - Muito bem!'; xp+=10; correctCount++; }
+  else { opts[selected].classList.add('wrong'); opts[cur.ans].classList.add('correct'); hearts--; updateHearts(); fb.style.display='block'; fb.style.background='#FFD7D7'; fb.style.color='#FF4B4B'; fb.innerText='❌ Errado! Resposta certa: '+cur.opts[cur.ans]+' - Perdes 1 coração'; if(hearts<=0){ setTimeout(()=>{ alert('😢 Ficaste sem corações!'); show('home'); },800); return; } }
+  document.getElementById('checkBtn').innerText='CONTINUAR →'; document.getElementById('checkBtn').onclick=nextQ;
 }
-function nextQ(){
-  qIndex++;
-  if(qIndex>=questions.length){
-    let acc=Math.round((correctCount/questions.length)*100);
-    document.getElementById('xpWin').innerText=xp;
-    document.getElementById('accWin').innerText=acc+'%';
-    document.getElementById('heartsWin').innerText='❤️ '+hearts;
-    let st=parseInt(document.getElementById('streakTop').innerText)+1;
-    document.getElementById('streakTop').innerText=st;
-    document.getElementById('bar').style.width='100%';
-    show('win');
-  } else renderQ();
-}
+function nextQ(){ qIndex++; if(qIndex>=questions.length){ let acc=Math.round((correctCount/questions.length)*100); document.getElementById('xpWin').innerText=xp; document.getElementById('accWin').innerText=acc+'%'; document.getElementById('heartsWin').innerText='❤️ '+hearts; let st=parseInt(document.getElementById('streakTop').innerText)+1; document.getElementById('streakTop').innerText=st; document.getElementById('bar').style.width='100%'; show('win'); } else renderQ(); }
 </script>
 </body>
 </html>
