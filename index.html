@@ -11,7 +11,7 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
 .screen{display:none;padding:16px;animation:fade .3s}.screen.show{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
-.logo{display:flex;gap:8px;align-items:center}
+.logo{display:flex;gap:8px;align-items:center;cursor:pointer}
 .logo-icon{width:42px;height:42px;background:#1CB0F6;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:15px}
 .logo-icon span{position:absolute;bottom:-6px;right:-6px;background:#FFC800;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff}
 .pill{display:flex;gap:4px;align-items:center;font-weight:900;font-size:14px}
@@ -19,11 +19,15 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
 .btn-green{background:#58CC02;color:#fff;border:none;padding:15px;border-radius:16px;font-weight:900;width:100%;font-size:16px;box-shadow:0 4px 0 #46A302;cursor:pointer}
 .btn-blue{background:#1CB0F6;color:#fff;border:none;padding:14px;border-radius:16px;font-weight:900;width:100%;font-size:15px;box-shadow:0 4px 0 #1899D6;cursor:pointer}
 .btn-white{background:#fff;color:#1CB0F6;border:2px solid #E5E5E5;padding:13px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;box-shadow:0 4px 0 #E5E5E5}
+.btn-red{background:#FF4B4B;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
+.btn-gray{background:#E5E5E5;color:#777;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer;width:100%}
 .opt{border:2px solid #E5E5E5;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:800;display:flex;gap:10px;align-items:center;background:#fff}
 .opt.active{border-color:#1CB0F6;background:#DDF4FF;color:#1CB0F6}
 .opt.correct{border-color:#58CC02;background:#D7FFB8;color:#58A302}
 .opt.wrong{border-color:#FF4B4B;background:#FFD7D7;color:#FF4B4B}
 .card{border:2px solid #E5E5E5;border-radius:18px;padding:14px}
+input,select,textarea{width:100%;padding:13px;border:2px solid #E5E5E5;border-radius:12px;margin-top:8px;font-family:inherit;font-weight:700;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#1CB0F6}
 .bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:2px solid #E5E5E5;z-index:100}
 .bottom button{background:none;border:none;font-size:11px;font-weight:900;color:#AFAFAF;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .bottom button.active{color:#1CB0F6}.bottom button span{font-size:22px}
@@ -33,16 +37,20 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
 .progress{height:16px;background:#E5E5E5;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#58CC02;width:0%;transition:.4s}
 .league-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
 .badge{background:#FFF3CD;color:#856404;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:900}
+.badge-green{background:#D7FFB8;color:#58A302;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900}.badge-yellow{background:#FFF3CD;color:#856404;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900}
+.tab{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.tab button{white-space:nowrap;background:#fff;border:2px solid #E5E5E5;padding:9px 14px;border-radius:20px;font-weight:900;cursor:pointer;font-size:13px}
+.tab button.active{background:#1CB0F6;color:#fff;border-color:#1CB0F6}
+.lesson-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
 </style>
 </head>
 <body>
-<!-- LANDING - NAULANGUE TECH -->
+<!-- LANDING -->
 <div id="scr-landing" class="screen show">
   <div style="display:flex;justify-content:space-between;align-items:center">
-    <div class="logo"><div class="logo-icon">NT<span>📖</span></div><div><b style="color:#1CB0F6;font-size:16px;line-height:1">NAULANGUE<br>TECH</b><br><small style="font-size:9px;color:#888;font-weight:900">NAULANGUETECH.CO.MZ</small></div></div>
+    <div class="logo" onclick="adminClick()"><div class="logo-icon">NT<span>📖</span></div><div><b style="color:#1CB0F6;font-size:16px;line-height:1">NAULANGUE<br>TECH</b><br><small style="font-size:9px;color:#888;font-weight:900">NAULANGUETECH.CO.MZ</small></div></div>
     <span class="badge">🇲🇿 MOÇAMBIQUE</span>
   </div>
-
   <div style="text-align:center;padding:22px 0 10px">
     <div style="font-size:64px">📖</div>
     <h1 style="font-size:29px;line-height:1.15;color:#3C3C3C">Aprenda English<br>da forma fácil,<br><span style="color:#1CB0F6">sem sair de casa</span></h1>
@@ -52,36 +60,27 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
       <span style="background:#E8FFD6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;color:#58A302">✅ 100% Online</span>
     </div>
   </div>
-
   <button class="btn-green" onclick="show('home')">COMEÇAR GRÁTIS AGORA →</button>
   <button class="btn-white" style="margin-top:10px" onclick="show('home')">JÁ TENHO CONTA - ENTRAR</button>
-
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;text-align:center">
     <div class="card"><div style="font-size:26px">🎮</div><b style="font-size:12px">Como um jogo</b><br><small style="color:#888;font-size:11px">XP, Ligas, Streak</small></div>
     <div class="card"><div style="font-size:26px">🗣️</div><b style="font-size:12px">Fala de verdade</b><br><small style="color:#888;font-size:11px">Speaking + Listening</small></div>
     <div class="card"><div style="font-size:26px">📱</div><b style="font-size:12px">Sem sair de casa</b><br><small style="color:#888;font-size:11px">No telefone</small></div>
   </div>
-
   <div class="card" style="margin-top:14px;background:#FFF9E6;border-color:#FFC800">
     <b>🎯 O que vais aprender?</b>
     <p style="font-size:13px;margin-top:8px;line-height:1.9">✅ Unit 1 - Greetings: Hello, Good morning, How are you?<br>✅ Unit 2 - Family: Father, Mother, Brother, Sister<br>✅ Unit 3 - Numbers & Colors: One, Two, Red, Blue<br>✅ Unit 4 - Daily Life: I go to school, I eat rice<br>✅ Unit 5 - Job Interview: Fala Inglês para emprego</p>
   </div>
-
   <div class="card" style="margin-top:14px">
     <b>💬 O que dizem os alunos:</b>
     <p style="font-size:13px;margin-top:8px;font-style:italic">"Eu não sabia nada. Em 2 semanas já consigo cumprimentar em Inglês. Melhor que Duolingo porque é para nós."<br><small style="color:#1CB0F6;font-weight:900">- Maria S., Maputo</small></p>
-    <p style="font-size:13px;margin-top:10px;font-style:italic">"Aprendo no chapa, 5 minutos por dia. O streak não me deixa desistir."<br><small style="color:#1CB0F6;font-weight:900">- João M., Matola</small></p>
   </div>
-
-  <div style="text-align:center;margin-top:16px">
-    <p style="font-size:12px;color:#888">🌐 www.naulanguetech.co.mz<br>📱 WhatsApp: +258 84 000 0000<br>📧 info@naulanguetech.co.mz</p>
-  </div>
+  <div style="text-align:center;margin-top:16px"><p style="font-size:12px;color:#888">🌐 www.naulanguetech.co.mz<br>📱 WhatsApp: +258 84 000 0000</p></div>
 </div>
-
 <!-- HOME APP -->
 <div id="scr-home" class="screen">
   <div class="top">
-    <div class="logo"><div class="logo-icon" style="width:36px;height:36px;font-size:13px">NT<span>📖</span></div><b style="color:#1CB0F6;font-size:14px">ENGLISH ▾</b></div>
+    <div class="logo" onclick="adminClick()"><div class="logo-icon" style="width:36px;height:36px;font-size:13px">NT<span>📖</span></div><b style="color:#1CB0F6;font-size:14px">ENGLISH ▾</b></div>
     <div style="display:flex;gap:10px"><span class="pill orange">🔥 <span id="streakTop">7</span></span><span class="pill blue">💎 120</span><span class="pill red">❤️ <span id="heartsTop">5</span></span></div>
   </div>
   <div style="background:#1CB0F6;color:#fff;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center">
@@ -98,9 +97,8 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
     <b>📖 NT diz:</b><p style="font-size:13px;margin-top:6px">Hey boss! Aprenda English da forma fácil, sem sair de casa. Faz 1 lição hoje e mantém o teu streak! 🔥</p>
     <button class="btn-green" style="margin-top:12px" onclick="startLesson()">CONTINUAR →</button>
   </div>
+  <div id="adminLessonsBox"></div>
 </div>
-
-<!-- LESSON + WIN -->
 <div id="scr-lesson" class="screen">
   <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px;cursor:pointer" onclick="show('home')">✕</span><div class="progress" style="flex:1"><div id="bar"></div></div><span class="pill red">❤️ <span id="heartsLesson">5</span></span></div>
   <p style="font-size:13px;color:#AFAFAF;margin-top:18px;font-weight:900">TRANSLATE THIS</p>
@@ -139,12 +137,75 @@ body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bott
     <div class="card" style="text-align:center"><h2 style="color:#1CB0F6">English</h2><small>ÚNICA LÍNGUA</small></div>
     <div class="card" style="text-align:center"><h2 style="color:#CE82FF">Bronze</h2><small>LIGA</small></div>
   </div>
-  <div class="card" style="margin-top:14px"><b>📖 Meu Progresso em English</b><p style="font-size:13px;margin-top:8px;line-height:2">✅ Unit 1 - Greetings - 100%<br>🔥 Unit 2 - Family - 60%<br>🔒 Unit 3 - Numbers & Colors - Bloqueado<br>🔒 Unit 4 - Daily Life - Bloqueado</p></div>
+  <div class="card" style="margin-top:14px"><b>📖 Meu Progresso em English</b><p style="font-size:13px;margin-top:8px;line-height:2">✅ Unit 1 - Greetings - 100%<br>🔥 Unit 2 - Family - 60%<br>🔒 Unit 3 - Numbers & Colors - Bloqueado</p></div>
+  <button class="btn-gray" style="margin-top:14px" onclick="show('admin-login')">🔐 Área do Admin - Só o Boss</button>
 </div>
 <div id="scr-missions" class="screen">
   <div class="top"><b style="font-size:18px">🎯 Missões Diárias</b><span>📅 Hoje</span></div>
   <div class="card"><b>🔥 Mantém o streak</b><p style="font-size:13px;color:#888">Faz 1 lição de English hoje</p><div class="progress" style="margin-top:8px"><div style="width:100%"></div></div><p style="font-size:12px;color:#58CC02;font-weight:900;margin-top:6px">✅ CONCLUÍDA +10 XP</p></div>
   <div class="card" style="margin-top:12px"><b>⭐ Ganha 50 XP</b><p style="font-size:13px;color:#888">Completa lições de English</p><div class="progress" style="margin-top:8px"><div style="width:60%"></div></div><p style="font-size:12px;color:#888;margin-top:6px">30 / 50 XP</p></div>
+</div>
+<!-- ADMIN LOGIN -->
+<div id="scr-admin-login" class="screen">
+  <div style="text-align:center;padding:30px 0 10px">
+    <div class="logo" style="justify-content:center"><div class="logo-icon" style="width:64px;height:64px;font-size:22px">NT<span style="width:26px;height:26px;font-size:13px">📖</span></div></div>
+    <h1 style="font-size:24px;margin-top:12px">NAULANGUE TECH</h1>
+    <p style="color:#888;font-size:13px">Painel Admin • naulanguetech.co.mz</p>
+  </div>
+  <div class="card">
+    <b>🔐 Entrada do Admin</b>
+    <input id="adminUser" placeholder="Usuário - boss" value="boss">
+    <input id="adminPass" type="password" placeholder="Senha - 1234" value="1234">
+    <p style="font-size:11px;color:#888;margin-top:8px">Demo: boss / 1234 - muda depois no código.</p>
+    <button class="btn-green" style="margin-top:14px" onclick="loginAdmin()">ENTRAR NO PAINEL →</button>
+    <button class="btn-gray" style="margin-top:10px" onclick="show('landing')">← VOLTAR PARA O SITE</button>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="scr-admin" class="screen">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div class="logo"><div class="logo-icon">NT<span>📖</span></div><div><b style="color:#1CB0F6">ADMIN</b><br><small style="font-size:10px;color:#888">naulanguetech.co.mz</small></div></div>
+    <button class="btn-red" onclick="show('landing')">Sair ✕</button>
+  </div>
+  <h2 style="margin-top:14px">Olá, Boss 👋</h2>
+  <p style="color:#888;font-size:13px">Aprenda English da forma fácil, sem sair de casa</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+    <div class="card" style="text-align:center"><h2 style="color:#1CB0F6">2,347</h2><small>ALUNOS TOTAL</small><br><small style="color:#58CC02;font-weight:900">+128 hoje ↑</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#FF9600">48,920 XP</h2><small>XP HOJE</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#58CC02">18,450 MT</h2><small>GANHO MÊS</small><br><small style="color:#888">186 PRO</small></div>
+    <div class="card" style="text-align:center"><h2 style="color:#CE82FF" id="statLessons">4</h2><small>LIÇÕES</small></div>
+  </div>
+  <div class="tab">
+    <button id="tab-btn-publish" class="active" onclick="switchTab('publish')">✍️ Publicar Lição</button>
+    <button id="tab-btn-lessons" onclick="switchTab('lessons')">📖 Lições</button>
+    <button id="tab-btn-settings" onclick="switchTab('settings')">⚙️ Config</button>
+  </div>
+  <div id="tab-publish">
+    <div class="card">
+      <b>✍️ Publicar Nova Lição de English</b>
+      <select id="pubUnit"><option>Unit 1 - Greetings</option><option>Unit 2 - Family</option><option>Unit 3 - Numbers & Colors</option><option>Unit 4 - Daily Life</option><option>Unit 5 - Job Interview</option></select>
+      <input id="pubTitle" placeholder="Título - ex: Lesson 3 - Goodbye">
+      <input id="pubQ" placeholder="Pergunta - ex: How do you say Adeus?">
+      <input id="pubA" placeholder="Resposta Correta ✅ - ex: Goodbye">
+      <input id="pubB" placeholder="Opção errada ❌">
+      <input id="pubC" placeholder="Opção errada ❌">
+      <input id="pubD" placeholder="Opção errada ❌">
+      <button class="btn-green" style="margin-top:14px" onclick="publishLesson()">🚀 PUBLICAR AGORA</button>
+      <button class="btn-gray" style="margin-top:8px" onclick="previewLesson()">👁️ VER PRÉVIA</button>
+      <div id="previewBox" style="display:none;margin-top:12px;padding:12px;background:#FFF9E6;border-radius:12px;border:2px dashed #FFC800"></div>
+    </div>
+  </div>
+  <div id="tab-lessons" style="display:none"><div class="card"><b>📖 Lições Publicadas - <span id="countLessons">4</span></b><div id="lessonsList"></div></div></div>
+  <div id="tab-settings" style="display:none">
+    <div class="card"><b>⚙️ Configurações</b>
+      <label style="font-size:12px;font-weight:900;color:#888">SLOGAN</label><input value="Aprenda English da forma fácil, sem sair de casa">
+      <label style="font-size:12px;font-weight:900;color:#888">DOMÍNIO</label><input value="www.naulanguetech.co.mz" disabled>
+      <label style="font-size:12px;font-weight:900;color:#888">PREÇO PRO / MÊS (MT)</label><input value="99" type="number">
+      <label style="font-size:12px;font-weight:900;color:#888">M-PESA</label><input value="84 000 0000 - Naulangue Tech">
+      <button class="btn-blue" style="margin-top:14px" onclick="alert('✅ Guardado! Preço e slogan atualizados.')">💾 GUARDAR</button>
+    </div>
+  </div>
 </div>
 <nav class="bottom">
   <button onclick="show('landing')"><span>📖</span>Início</button>
@@ -163,9 +224,17 @@ let questions=[
   {q:'How do you answer "Hello, how are you?"', opts:['I am fine, thanks!','I am going','Good night','Thank you bye'], ans:0},
   {q:'What is "Goodbye" in Portuguese?', opts:['Adeus','Olá','Obrigado','Bom dia'], ans:0}
 ];
+let adminLessons=[
+  {unit:'Unit 1 - Greetings', title:'Lesson 1 - Good morning', q:'How do you say Bom dia?', status:'Publicado'},
+  {unit:'Unit 1 - Greetings', title:'Lesson 2 - Thank you', q:'What does Thank you mean?', status:'Publicado'},
+  {unit:'Unit 2 - Family', title:'Lesson 1 - Father & Mother', q:'What is Pai in English?', status:'Publicado'},
+  {unit:'Unit 2 - Family', title:'Lesson 2 - Brother & Sister', q:'What is Irmão in English?', status:'Rascunho'},
+];
+let clickCount=0;
+function adminClick(){ clickCount++; if(clickCount>=3){ clickCount=0; show('admin-login'); } }
 function show(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
-  document.getElementById('scr-'+id).classList.add('show');
+  let el=document.getElementById('scr-'+id); if(el) el.classList.add('show');
   document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
   window.scrollTo({top:0});
 }
@@ -189,6 +258,59 @@ function checkAnswer(){
   document.getElementById('checkBtn').innerText='CONTINUAR →'; document.getElementById('checkBtn').onclick=nextQ;
 }
 function nextQ(){ qIndex++; if(qIndex>=questions.length){ let acc=Math.round((correctCount/questions.length)*100); document.getElementById('xpWin').innerText=xp; document.getElementById('accWin').innerText=acc+'%'; document.getElementById('heartsWin').innerText='❤️ '+hearts; let st=parseInt(document.getElementById('streakTop').innerText)+1; document.getElementById('streakTop').innerText=st; document.getElementById('bar').style.width='100%'; show('win'); } else renderQ(); }
+// ADMIN
+function loginAdmin(){
+  let u=document.getElementById('adminUser').value; let p=document.getElementById('adminPass').value;
+  if(u==='boss' && p==='1234'){ show('admin'); renderAdminLessons(); } else alert('❌ Errado! Demo: boss / 1234');
+}
+function switchTab(tab){
+  document.getElementById('tab-publish').style.display = tab==='publish'?'block':'none';
+  document.getElementById('tab-lessons').style.display = tab==='lessons'?'block':'none';
+  document.getElementById('tab-settings').style.display = tab==='settings'?'block':'none';
+  document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-btn-'+tab).classList.add('active');
+}
+function renderAdminLessons(){
+  let html='';
+  adminLessons.forEach((l,i)=>{
+    html+=`<div class="lesson-row"><div style="font-size:24px">📖</div><div style="flex:1"><b style="font-size:13px">${l.title}</b><br><small style="color:#888">${l.unit} • ${l.q}</small><br><span class="badge ${l.status==='Publicado'?'badge-green':'badge-yellow'}">${l.status}</span></div><button class="btn-gray" style="width:auto" onclick="toggleLesson(${i})">${l.status==='Publicado'?'⏸️':'▶️'}</button><button class="btn-red" style="width:auto" onclick="deleteLesson(${i})">🗑️</button></div>`;
+  });
+  document.getElementById('lessonsList').innerHTML=html;
+  document.getElementById('countLessons').innerText=adminLessons.length;
+  document.getElementById('statLessons').innerText=adminLessons.length;
+  // Mostra no App também
+  let box=document.getElementById('adminLessonsBox');
+  if(box){
+    let pub=adminLessons.filter(l=>l.status==='Publicado');
+    box.innerHTML=`<div class="card" style="margin-top:14px;background:#E8F7FF;border-color:#1CB0F6"><b>📖 Novas Lições Publicadas pelo Admin (${pub.length})</b><p style="font-size:12px;margin-top:6px">${pub.map(p=> '✅ '+p.title).join('<br>')}</p></div>`;
+  }
+}
+function previewLesson(){
+  let q=document.getElementById('pubQ').value||'Ex: How do you say Bom dia?';
+  let a=document.getElementById('pubA').value||'Good morning';
+  document.getElementById('previewBox').style.display='block';
+  document.getElementById('previewBox').innerHTML=`<b>👁️ Como o aluno vai ver:</b><br><br><b>${q}</b><br><br>✅ ${a}`;
+}
+function publishLesson(){
+  let unit=document.getElementById('pubUnit').value;
+  let title=document.getElementById('pubTitle').value;
+  let q=document.getElementById('pubQ').value;
+  let a=document.getElementById('pubA').value;
+  let b=document.getElementById('pubB').value||'Opção errada';
+  let c=document.getElementById('pubC').value||'Opção errada';
+  let d=document.getElementById('pubD').value||'Opção errada';
+  if(!title||!q||!a) return alert('⚠️ Preenche Título, Pergunta e Resposta Correta, boss!');
+  adminLessons.unshift({unit, title, q, status:'Publicado'});
+  // Liga Admin -> App: adiciona pergunta nova ao jogo
+  questions.push({q:q, opts:[a,b,c,d], ans:0});
+  renderAdminLessons();
+  alert('🚀 PUBLICADO COM SUCESSO!\n\n'+title+' já está no ar em naulanguetech.co.mz e já aparece no App!');
+  document.getElementById('pubTitle').value=''; document.getElementById('pubQ').value=''; document.getElementById('pubA').value='';
+  switchTab('lessons');
+}
+function toggleLesson(i){ adminLessons[i].status = adminLessons[i].status==='Publicado'?'Rascunho':'Publicado'; renderAdminLessons(); }
+function deleteLesson(i){ if(confirm('Apagar '+adminLessons[i].title+'?')){ adminLessons.splice(i,1); renderAdminLessons(); } }
+renderAdminLessons();
 </script>
 </body>
 </html>
