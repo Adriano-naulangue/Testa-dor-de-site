@@ -3,314 +3,141 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Naulangue Tech - Aprenda English da forma fácil, sem sair de casa</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<title>INGLÊS NA BOCA - Inglês do Dia a Dia, Para a Vida Real!</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito',sans-serif}
-body{background:#fff;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:90px;color:#4B4B4B}
-.screen{display:none;padding:16px;animation:fade .3s}.screen.show{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.top{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
-.logo{display:flex;gap:8px;align-items:center;cursor:pointer}
-.logo-icon{width:42px;height:42px;background:#1CB0F6;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;font-weight:900;color:#fff;font-size:15px}
-.logo-icon span{position:absolute;bottom:-6px;right:-6px;background:#FFC800;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #fff}
-.pill{display:flex;gap:4px;align-items:center;font-weight:900;font-size:14px}
-.pill.red{color:#FF4B4B}.pill.blue{color:#1CB0F6}.pill.orange{color:#FF9600}
-.btn-green{background:#58CC02;color:#fff;border:none;padding:15px;border-radius:16px;font-weight:900;width:100%;font-size:16px;box-shadow:0 4px 0 #46A302;cursor:pointer}
-.btn-blue{background:#1CB0F6;color:#fff;border:none;padding:14px;border-radius:16px;font-weight:900;width:100%;font-size:15px;box-shadow:0 4px 0 #1899D6;cursor:pointer}
-.btn-white{background:#fff;color:#1CB0F6;border:2px solid #E5E5E5;padding:13px;border-radius:16px;font-weight:900;width:100%;cursor:pointer;box-shadow:0 4px 0 #E5E5E5}
-.btn-red{background:#FF4B4B;color:#fff;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer}
-.btn-gray{background:#E5E5E5;color:#777;border:none;padding:10px 14px;border-radius:10px;font-weight:900;cursor:pointer;width:100%}
-.opt{border:2px solid #E5E5E5;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer;font-weight:800;display:flex;gap:10px;align-items:center;background:#fff}
-.opt.active{border-color:#1CB0F6;background:#DDF4FF;color:#1CB0F6}
-.opt.correct{border-color:#58CC02;background:#D7FFB8;color:#58A302}
-.opt.wrong{border-color:#FF4B4B;background:#FFD7D7;color:#FF4B4B}
-.card{border:2px solid #E5E5E5;border-radius:18px;padding:14px}
-input,select,textarea{width:100%;padding:13px;border:2px solid #E5E5E5;border-radius:12px;margin-top:8px;font-family:inherit;font-weight:700;font-size:14px;outline:none}
-input:focus,select:focus{border-color:#1CB0F6}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:2px solid #E5E5E5;z-index:100}
-.bottom button{background:none;border:none;font-size:11px;font-weight:900;color:#AFAFAF;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.bottom button.active{color:#1CB0F6}.bottom button span{font-size:22px}
-.path{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0}
-.lesson-btn{width:68px;height:60px;border-radius:50%;border:none;font-size:26px;cursor:pointer;color:#fff;font-weight:900;box-shadow:0 6px 0 rgba(0,0,0,.2);position:relative}
-.lesson-btn.green{background:#58CC02}.lesson-btn.gold{background:#FFC800}.lesson-btn.blue{background:#1CB0F6}.lesson-btn.gray{background:#E5E5E5;color:#AFAFAF;box-shadow:0 6px 0 #C7C7C7}
-.progress{height:16px;background:#E5E5E5;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#58CC02;width:0%;transition:.4s}
-.league-row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
-.badge{background:#FFF3CD;color:#856404;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:900}
-.badge-green{background:#D7FFB8;color:#58A302;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900}.badge-yellow{background:#FFF3CD;color:#856404;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:900}
-.tab{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
-.tab button{white-space:nowrap;background:#fff;border:2px solid #E5E5E5;padding:9px 14px;border-radius:20px;font-weight:900;cursor:pointer;font-size:13px}
-.tab button.active{background:#1CB0F6;color:#fff;border-color:#1CB0F6}
-.lesson-row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#050a14;color:#fff}
+.top{background:linear-gradient(90deg,#0a1428,#0f1f3d);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid #e11d2e}
+.logo{display:flex;align-items:center;gap:10px}
+.flag{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#1e3a8a 0 30%,#fff 30% 45%,#b91c1c 45% 60%,#fff 60% 75%,#b91c1c 75%);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #fff}
+.logo h1{font-size:22px;line-height:1}.logo h1 span{color:#e11d2e}
+.hero-text h2{font-size:22px;line-height:1.1}.hero-text h2 span{color:#e11d2e}
+.hero-text p{font-size:13px;opacity:.85}
+.badge{background:#fff;color:#111;border-radius:12px;padding:10px 12px;max-width:210px}
+.badge b{color:#2563eb}.badge small{display:block;font-size:11px}
+.nav{display:flex;gap:8px;padding:12px 16px;background:#07101f;position:sticky;top:0;z-index:10}
+.nav button{padding:10px 18px;border:0;border-radius:999px;cursor:pointer;font-weight:800}
+.nav button.active{background:#e11d2e;color:#fff}.nav button:not(.active){background:#1e293b;color:#fff}
+.wrap{max-width:1180px;margin:auto;padding:16px}
+.section-title{background:#e11d2e;display:inline-flex;gap:10px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:14px}
+.section-title span{background:#000;padding:2px 8px;border-radius:6px}
+.grid{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:14px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.lessons{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:1000px){.lessons{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.lessons{grid-template-columns:repeat(2,1fr)}}
+.card{background:#0f1f3d;border:1px solid #1e3a5f;border-radius:14px;overflow:hidden;cursor:pointer}
+.card:hover{transform:translateY(-3px);border-color:#e11d2e}
+.card .img{height:110px;background-size:cover;background-position:center;position:relative}
+.card .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
+.card .num{position:absolute;top:8px;left:8px;background:#e11d2e;padding:3px 8px;border-radius:6px;z-index:2;font-size:12px;font-weight:900}
+.card .body{padding:10px;position:relative;margin-top:-28px;z-index:2}
+.card h3{font-size:12px;line-height:1.3;min-height:32px}.card p{font-size:10px;opacity:.75;margin:6px 0}
+.tags{display:flex;gap:5px}.tags span{background:#1e293b;border-radius:999px;padding:4px 7px;font-size:10px;font-weight:700}
+.side{display:flex;flex-direction:column;gap:10px}
+.side-box{border-radius:14px;padding:14px}.side-box h4{font-size:12px}.side-box p{font-size:11px;opacity:.9}
+.blue{background:#1d4ed8}.purple{background:#6d28d9}.gold{background:#a16207}
+.next{font-weight:900;font-size:12px;background:#0f1f3d;padding:10px;border-radius:10px}
 </style>
 </head>
 <body>
-<!-- LANDING -->
-<div id="scr-landing" class="screen show">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <div class="logo" onclick="adminClick()"><div class="logo-icon">NT<span>📖</span></div><div><b style="color:#1CB0F6;font-size:16px;line-height:1">NAULANGUE<br>TECH</b><br><small style="font-size:9px;color:#888;font-weight:900">NAULANGUETECH.CO.MZ</small></div></div>
-    <span class="badge">🇲🇿 MOÇAMBIQUE</span>
-  </div>
-  <div style="text-align:center;padding:22px 0 10px">
-    <div style="font-size:64px">📖</div>
-    <h1 style="font-size:29px;line-height:1.15;color:#3C3C3C">Aprenda English<br>da forma fácil,<br><span style="color:#1CB0F6">sem sair de casa</span></h1>
-    <p style="color:#888;font-size:14px;margin-top:10px;line-height:1.5">A escola de Inglês feita para moçambicanos.<br>5 minutos por dia, no teu telefone.<br>Do zero até falares com confiança.</p>
-    <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap">
-      <span style="background:#E8F7FF;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;color:#1CB0F6">⭐ 4.9 - 2.300 alunos</span>
-      <span style="background:#E8FFD6;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:900;color:#58A302">✅ 100% Online</span>
+<div class="top">
+  <div class="logo"><div class="flag">🇺🇸</div><h1>INGLÊS<br><span>NA BOCA</span></h1></div>
+  <div class="hero-text"><h2>INGLÊS DO DIA A DIA,<br><span>PARA A VIDA REAL!</span></h2><p>Aprenda inglês prático e use em qualquer situação!</p></div>
+  <div class="badge"><b>MÓDULO 1</b><small>ESTE É APENAS O PRIMEIRO MÓDULO!</small><div style="text-align:right">⭐</div></div>
+</div>
+<div class="nav">
+  <button id="btnAluno" class="active" onclick="showTab('aluno')">🎓 ÁREA DO ALUNO</button>
+  <button id="btnAdmin" onclick="showTab('admin')">🔐 ÁREA ADMIN</button>
+  <span id="progressTxt" style="margin-left:auto;font-size:13px;font-weight:700">Progresso: 0%</span>
+</div>
+<div id="tabAluno" class="wrap">
+  <div class="section-title"><span>MÓDULO 1</span> INGLÊS DO DIA A DIA</div>
+  <div class="grid">
+    <div><div class="lessons" id="lessonsGrid"></div></div>
+    <div class="side">
+      <div class="next">PRÓXIMOS MÓDULOS</div>
+      <div class="side-box blue"><h4>👥 MÓDULO 2</h4><b>INGLÊS PARA COMUNICAÇÃO EFETIVA</b><p>Em breve</p></div>
+      <div class="side-box purple"><h4>💼 MÓDULO 3</h4><b>INGLÊS PARA TRABALHO E NEGÓCIOS</b><p>Em breve</p></div>
+      <div class="side-box gold"><h4>⭐ MÓDULOS BÔNUS</h4><b>CONTEÚDOS EXTRAS PARA IR ALÉM!</b><p>Surpresas e prática extra</p></div>
     </div>
   </div>
-  <button class="btn-green" onclick="show('home')">COMEÇAR GRÁTIS AGORA →</button>
-  <button class="btn-white" style="margin-top:10px" onclick="show('home')">JÁ TENHO CONTA - ENTRAR</button>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px;text-align:center">
-    <div class="card"><div style="font-size:26px">🎮</div><b style="font-size:12px">Como um jogo</b><br><small style="color:#888;font-size:11px">XP, Ligas, Streak</small></div>
-    <div class="card"><div style="font-size:26px">🗣️</div><b style="font-size:12px">Fala de verdade</b><br><small style="color:#888;font-size:11px">Speaking + Listening</small></div>
-    <div class="card"><div style="font-size:26px">📱</div><b style="font-size:12px">Sem sair de casa</b><br><small style="color:#888;font-size:11px">No telefone</small></div>
-  </div>
-  <div class="card" style="margin-top:14px;background:#FFF9E6;border-color:#FFC800">
-    <b>🎯 O que vais aprender?</b>
-    <p style="font-size:13px;margin-top:8px;line-height:1.9">✅ Unit 1 - Greetings: Hello, Good morning, How are you?<br>✅ Unit 2 - Family: Father, Mother, Brother, Sister<br>✅ Unit 3 - Numbers & Colors: One, Two, Red, Blue<br>✅ Unit 4 - Daily Life: I go to school, I eat rice<br>✅ Unit 5 - Job Interview: Fala Inglês para emprego</p>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <b>💬 O que dizem os alunos:</b>
-    <p style="font-size:13px;margin-top:8px;font-style:italic">"Eu não sabia nada. Em 2 semanas já consigo cumprimentar em Inglês. Melhor que Duolingo porque é para nós."<br><small style="color:#1CB0F6;font-weight:900">- Maria S., Maputo</small></p>
-  </div>
-  <div style="text-align:center;margin-top:16px"><p style="font-size:12px;color:#888">🌐 www.naulanguetech.co.mz<br>📱 WhatsApp: +258 84 000 0000</p></div>
-</div>
-<!-- HOME APP -->
-<div id="scr-home" class="screen">
-  <div class="top">
-    <div class="logo" onclick="adminClick()"><div class="logo-icon" style="width:36px;height:36px;font-size:13px">NT<span>📖</span></div><b style="color:#1CB0F6;font-size:14px">ENGLISH ▾</b></div>
-    <div style="display:flex;gap:10px"><span class="pill orange">🔥 <span id="streakTop">7</span></span><span class="pill blue">💎 120</span><span class="pill red">❤️ <span id="heartsTop">5</span></span></div>
-  </div>
-  <div style="background:#1CB0F6;color:#fff;border-radius:16px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:center">
-    <div><b>Unit 1, Lesson 1</b><br><small>Greetings - Cumprimentos</small></div><span style="font-size:28px">👋</span>
-  </div>
-  <div class="path">
-    <div><button class="lesson-btn gold" onclick="startLesson()">⭐</button><div style="text-align:center;font-size:11px;font-weight:900;margin-top:6px">COMEÇA AQUI</div></div>
-    <div style="transform:translateX(-45px)"><button class="lesson-btn green" onclick="startLesson()">👋</button></div>
-    <div style="transform:translateX(40px)"><button class="lesson-btn green" onclick="startLesson()">💬</button></div>
-    <div style="transform:translateX(-20px)"><button class="lesson-btn blue" onclick="startLesson()">🎧</button></div>
-    <div style="transform:translateX(50px)"><button class="lesson-btn gray">🔒</button></div>
-  </div>
-  <div class="card" style="background:#FFF9E6;border-color:#FFC800">
-    <b>📖 NT diz:</b><p style="font-size:13px;margin-top:6px">Hey boss! Aprenda English da forma fácil, sem sair de casa. Faz 1 lição hoje e mantém o teu streak! 🔥</p>
-    <button class="btn-green" style="margin-top:12px" onclick="startLesson()">CONTINUAR →</button>
-  </div>
-  <div id="adminLessonsBox"></div>
-</div>
-<div id="scr-lesson" class="screen">
-  <div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px;cursor:pointer" onclick="show('home')">✕</span><div class="progress" style="flex:1"><div id="bar"></div></div><span class="pill red">❤️ <span id="heartsLesson">5</span></span></div>
-  <p style="font-size:13px;color:#AFAFAF;margin-top:18px;font-weight:900">TRANSLATE THIS</p>
-  <h2 id="qText" style="font-size:23px;color:#3C3C3C;margin:10px 0">How do you say "Bom dia" in English?</h2>
-  <div id="options"></div>
-  <div id="feedback" style="display:none;margin-top:14px;padding:14px;border-radius:16px;font-weight:900"></div>
-  <button id="checkBtn" class="btn-green" style="margin-top:18px" onclick="checkAnswer()">VERIFICAR</button>
-</div>
-<div id="scr-win" class="screen">
-  <div style="text-align:center;padding:20px 0">
-    <div style="font-size:90px">🎉</div><h1 style="color:#FFC800;font-size:28px">Lesson Complete!</h1>
-    <p style="font-weight:800;color:#888;margin-top:8px">You are amazing, boss!</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0">
-      <div class="card"><small style="color:#FF9600;font-weight:900">TOTAL XP</small><h2 style="color:#FF9600">+<span id="xpWin">40</span> XP</h2></div>
-      <div class="card"><small style="color:#1CB0F6;font-weight:900">STREAK</small><h2 style="color:#1CB0F6">🔥 8 dias</h2></div>
-      <div class="card"><small style="color:#58CC02;font-weight:900">PRECISÃO</small><h2 style="color:#58CC02" id="accWin">100%</h2></div>
-      <div class="card"><small style="color:#FF4B4B;font-weight:900">CORAÇÕES</small><h2 style="color:#FF4B4B" id="heartsWin">❤️ 5</h2></div>
+  <div class="player" id="player" style="background:#fff;color:#111;border-radius:16px;padding:18px;margin-top:16px;display:none">
+    <h2 id="pTitle"></h2><p id="pDesc" style="font-size:13px;color:#555"></p>
+    <div style="height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:8px 0"><i id="pBar" style="display:block;height:100%;background:#16a34a;width:0%"></i></div>
+    <audio id="audioEl" controls style="width:100%;margin:12px 0"></audio>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button style="padding:11px 16px;border:0;border-radius:10px;font-weight:800;background:#e11d2e;color:#fff;cursor:pointer" onclick="downloadPDF()">📄 Baixar PDF</button>
+      <button style="padding:11px 16px;border:0;border-radius:10px;font-weight:800;background:#16a34a;color:#fff;cursor:pointer" onclick="markDone()">✅ Marcar como Concluída</button>
+      <button style="padding:11px 16px;border:0;border-radius:10px;font-weight:800;background:#111;color:#fff;cursor:pointer" onclick="closePlayer()">Fechar</button>
     </div>
-    <button class="btn-green" onclick="show('home')">CONTINUAR →</button>
+    <div style="margin-top:14px;background:#f1f5f9;padding:14px;border-radius:12px"><b>📝 Frases da aula:</b><div id="pPhrases" style="font-size:14px;line-height:1.7"></div></div>
   </div>
-</div>
-<div id="scr-league" class="screen">
-  <div class="top"><b style="font-size:18px">🏆 Liga Bronze - English</b><span class="pill orange">🔥 7</span></div>
-  <p style="font-size:13px;color:#888">Termina nos 10 primeiros para subir para Prata!</p>
-  <div class="card" style="margin-top:14px">
-    <div class="league-row"><span>🥇</span><img src="https://i.pravatar.cc/60?img=12" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>Maria S.</b><br><small style="color:#888">Maputo</small></div><b style="color:#FF9600">1,240 XP</b></div>
-    <div class="league-row" style="background:#DDF4FF;border-radius:12px;padding:12px"><span>🥈</span><img src="https://i.pravatar.cc/60?img=47" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>Tu - O Grande Boss</b><br><small style="color:#1CB0F6">Matola • Tu</small></div><b style="color:#1CB0F6">980 XP</b></div>
-    <div class="league-row"><span>🥉</span><img src="https://i.pravatar.cc/60?img=32" style="width:40px;height:40px;border-radius:50%"><div style="flex:1"><b>João M.</b><br><small style="color:#888">Beira</small></div><b>850 XP</b></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#0a1428;border-radius:16px;padding:16px;margin-top:16px;border:1px solid #1e293b">
+    <div><h4>TODAS AS AULAS COM MATERIAL INCLUSO!</h4><p style="font-size:11px;opacity:.8">Apostilas com vocabulário, frases e exercícios.</p></div>
+    <div><h4>📄 MATERIAL EM PDF</h4><p style="font-size:11px;opacity:.8">Baixa e estuda offline.</p></div>
+    <div><h4>🎧 AULAS EM ÁUDIO</h4><p style="font-size:11px;opacity:.8">Pratica escuta e pronúncia.</p></div>
   </div>
-</div>
-<div id="scr-profile" class="screen">
-  <div style="text-align:center;padding:10px 0"><div class="logo-icon" style="width:80px;height:80px;font-size:28px;margin:0 auto">NT<span style="width:28px;height:28px;font-size:14px">📖</span></div><h2 style="font-size:20px;margin-top:10px">O GRANDE BOSS</h2><p style="color:#888;font-size:13px">@boss_naulangue • Matola, Moçambique</p><p style="font-size:12px;color:#1CB0F6;font-weight:900">naulanguetech.co.mz</p></div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-    <div class="card" style="text-align:center"><h2 style="color:#FF9600">1,240 XP</h2><small>XP TOTAL</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#58CC02">12 Lições</h2><small>ENGLISH</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#1CB0F6">English</h2><small>ÚNICA LÍNGUA</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#CE82FF">Bronze</h2><small>LIGA</small></div>
-  </div>
-  <div class="card" style="margin-top:14px"><b>📖 Meu Progresso em English</b><p style="font-size:13px;margin-top:8px;line-height:2">✅ Unit 1 - Greetings - 100%<br>🔥 Unit 2 - Family - 60%<br>🔒 Unit 3 - Numbers & Colors - Bloqueado</p></div>
-  <button class="btn-gray" style="margin-top:14px" onclick="show('admin-login')">🔐 Área do Admin - Só o Boss</button>
-</div>
-<div id="scr-missions" class="screen">
-  <div class="top"><b style="font-size:18px">🎯 Missões Diárias</b><span>📅 Hoje</span></div>
-  <div class="card"><b>🔥 Mantém o streak</b><p style="font-size:13px;color:#888">Faz 1 lição de English hoje</p><div class="progress" style="margin-top:8px"><div style="width:100%"></div></div><p style="font-size:12px;color:#58CC02;font-weight:900;margin-top:6px">✅ CONCLUÍDA +10 XP</p></div>
-  <div class="card" style="margin-top:12px"><b>⭐ Ganha 50 XP</b><p style="font-size:13px;color:#888">Completa lições de English</p><div class="progress" style="margin-top:8px"><div style="width:60%"></div></div><p style="font-size:12px;color:#888;margin-top:6px">30 / 50 XP</p></div>
-</div>
-<!-- ADMIN LOGIN -->
-<div id="scr-admin-login" class="screen">
-  <div style="text-align:center;padding:30px 0 10px">
-    <div class="logo" style="justify-content:center"><div class="logo-icon" style="width:64px;height:64px;font-size:22px">NT<span style="width:26px;height:26px;font-size:13px">📖</span></div></div>
-    <h1 style="font-size:24px;margin-top:12px">NAULANGUE TECH</h1>
-    <p style="color:#888;font-size:13px">Painel Admin • naulanguetech.co.mz</p>
-  </div>
-  <div class="card">
-    <b>🔐 Entrada do Admin</b>
-    <input id="adminUser" placeholder="Usuário - boss" value="boss">
-    <input id="adminPass" type="password" placeholder="Senha - 1234" value="1234">
-    <p style="font-size:11px;color:#888;margin-top:8px">Demo: boss / 1234 - muda depois no código.</p>
-    <button class="btn-green" style="margin-top:14px" onclick="loginAdmin()">ENTRAR NO PAINEL →</button>
-    <button class="btn-gray" style="margin-top:10px" onclick="show('landing')">← VOLTAR PARA O SITE</button>
-  </div>
+  <div style="text-align:center;padding:14px"><b style="font-size:22px">APRENDA MAIS. FALE MAIS. <span style="color:#e11d2e">VIVA MAIS!</span></b></div>
 </div>
 
-<!-- ADMIN DASHBOARD -->
-<div id="scr-admin" class="screen">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <div class="logo"><div class="logo-icon">NT<span>📖</span></div><div><b style="color:#1CB0F6">ADMIN</b><br><small style="font-size:10px;color:#888">naulanguetech.co.mz</small></div></div>
-    <button class="btn-red" onclick="show('landing')">Sair ✕</button>
+<div id="tabAdmin" class="wrap" style="display:none">
+  <style>input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;margin:6px 0}label{font-size:12px;font-weight:700}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #1e293b;text-align:left}th{background:#111827}.card-admin{background:#0f1f3d;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-top:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{padding:11px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer}.btn-red{background:#e11d2e;color:#fff}.btn-dark{background:#111;color:#fff}.btn-green{background:#16a34a;color:#fff}.hidden{display:none!important}</style>
+  <div id="loginBox" style="max-width:420px;margin:30px auto;background:#0f1f3d;padding:22px;border-radius:16px;text-align:center">
+    <h2>🔐 Login Admin</h2><p style="font-size:13px;opacity:.8">Usuário: <b>admin</b> • Senha: <b>1234</b></p>
+    <input id="aUser" value="admin"><input id="aPass" type="password" value="1234">
+    <button class="btn btn-red" style="width:100%" onclick="doLogin()">Entrar</button><p id="loginMsg" style="color:#f87171;font-size:13px"></p>
   </div>
-  <h2 style="margin-top:14px">Olá, Boss 👋</h2>
-  <p style="color:#888;font-size:13px">Aprenda English da forma fácil, sem sair de casa</p>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
-    <div class="card" style="text-align:center"><h2 style="color:#1CB0F6">2,347</h2><small>ALUNOS TOTAL</small><br><small style="color:#58CC02;font-weight:900">+128 hoje ↑</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#FF9600">48,920 XP</h2><small>XP HOJE</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#58CC02">18,450 MT</h2><small>GANHO MÊS</small><br><small style="color:#888">186 PRO</small></div>
-    <div class="card" style="text-align:center"><h2 style="color:#CE82FF" id="statLessons">4</h2><small>LIÇÕES</small></div>
-  </div>
-  <div class="tab">
-    <button id="tab-btn-publish" class="active" onclick="switchTab('publish')">✍️ Publicar Lição</button>
-    <button id="tab-btn-lessons" onclick="switchTab('lessons')">📖 Lições</button>
-    <button id="tab-btn-settings" onclick="switchTab('settings')">⚙️ Config</button>
-  </div>
-  <div id="tab-publish">
-    <div class="card">
-      <b>✍️ Publicar Nova Lição de English</b>
-      <select id="pubUnit"><option>Unit 1 - Greetings</option><option>Unit 2 - Family</option><option>Unit 3 - Numbers & Colors</option><option>Unit 4 - Daily Life</option><option>Unit 5 - Job Interview</option></select>
-      <input id="pubTitle" placeholder="Título - ex: Lesson 3 - Goodbye">
-      <input id="pubQ" placeholder="Pergunta - ex: How do you say Adeus?">
-      <input id="pubA" placeholder="Resposta Correta ✅ - ex: Goodbye">
-      <input id="pubB" placeholder="Opção errada ❌">
-      <input id="pubC" placeholder="Opção errada ❌">
-      <input id="pubD" placeholder="Opção errada ❌">
-      <button class="btn-green" style="margin-top:14px" onclick="publishLesson()">🚀 PUBLICAR AGORA</button>
-      <button class="btn-gray" style="margin-top:8px" onclick="previewLesson()">👁️ VER PRÉVIA</button>
-      <div id="previewBox" style="display:none;margin-top:12px;padding:12px;background:#FFF9E6;border-radius:12px;border:2px dashed #FFC800"></div>
+  <div id="adminPanel" class="hidden">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red" onclick="logout()">Sair</button><button class="btn btn-green" onclick="resetData()">🔄 Restaurar Aulas</button><button class="btn btn-dark" onclick="exportData()">⬇️ Backup</button></div>
+    <div class="card-admin"><h3>⚙️ Configurações</h3><div class="row"><div><label>Senha Admin</label><input id="cfgPass" value="1234"></div><div><label>WhatsApp</label><input id="cfgWhats" placeholder="https://wa.me/258..."></div></div><button class="btn btn-red" onclick="saveConfig()">Salvar</button></div>
+    <div class="card-admin"><h3>➕ Adicionar / Editar Aula</h3>
+      <input type="hidden" id="editId">
+      <div class="row"><div><label>Número</label><input id="fNum" type="number" placeholder="01"></div><div><label>Título</label><input id="fTitle" placeholder="Ex: INGLÊS NO RESTAURANTE"></div></div>
+      <label>Descrição</label><textarea id="fDesc" rows="2"></textarea>
+      <div class="row"><div><label>Link PDF</label><input id="fPdf" placeholder="https://...pdf"></div><div><label>Link Áudio MP3</label><input id="fAudio" placeholder="https://...mp3"></div></div>
+      <div class="row"><div><label>Imagem (link)</label><input id="fImg" placeholder="https://...jpg"></div><div><label>Frases (PT | EN por linha)</label><textarea id="fPhrases" rows="3" placeholder="Quero um café | I want a coffee"></textarea></div></div>
+      <button class="btn btn-green" onclick="saveLesson()">💾 Salvar Aula</button> <button class="btn btn-dark" onclick="clearForm()">Limpar</button>
     </div>
-  </div>
-  <div id="tab-lessons" style="display:none"><div class="card"><b>📖 Lições Publicadas - <span id="countLessons">4</span></b><div id="lessonsList"></div></div></div>
-  <div id="tab-settings" style="display:none">
-    <div class="card"><b>⚙️ Configurações</b>
-      <label style="font-size:12px;font-weight:900;color:#888">SLOGAN</label><input value="Aprenda English da forma fácil, sem sair de casa">
-      <label style="font-size:12px;font-weight:900;color:#888">DOMÍNIO</label><input value="www.naulanguetech.co.mz" disabled>
-      <label style="font-size:12px;font-weight:900;color:#888">PREÇO PRO / MÊS (MT)</label><input value="99" type="number">
-      <label style="font-size:12px;font-weight:900;color:#888">M-PESA</label><input value="84 000 0000 - Naulangue Tech">
-      <button class="btn-blue" style="margin-top:14px" onclick="alert('✅ Guardado! Preço e slogan atualizados.')">💾 GUARDAR</button>
-    </div>
+    <div class="card-admin"><h3>📚 Todas as Aulas</h3><div style="overflow:auto"><table><thead><tr><th>Nº</th><th>Título</th><th>PDF</th><th>Áudio</th><th>Ações</th></tr></thead><tbody id="adminTable"></tbody></table></div></div>
   </div>
 </div>
-<nav class="bottom">
-  <button onclick="show('landing')"><span>📖</span>Início</button>
-  <button id="nav-home" class="active" onclick="show('home')"><span>🏠</span>Aprender</button>
-  <button id="nav-league" onclick="show('league')"><span>🏆</span>Ligas</button>
-  <button id="nav-missions" onclick="show('missions')"><span>🎯</span>Missões</button>
-  <button id="nav-profile" onclick="show('profile')"><span>👤</span>Perfil</button>
-</nav>
 <script>
-let hearts=5, xp=0, qIndex=0, selected=null, correctCount=0;
-let questions=[
-  {q:'How do you say "Bom dia" in English?', opts:['Good morning','Good night','Thank you','Goodbye'], ans:0},
-  {q:'What does "Thank you" mean?', opts:['Obrigado','Bom dia','Adeus','Boa tarde'], ans:0},
-  {q:'How do you say "Como estás?" in English?', opts:['How are you?','Good morning','See you later','I love you'], ans:0},
-  {q:'"I love you" means...', opts:['Eu amo-te','Eu vou','Boa sorte','Está bem'], ans:0},
-  {q:'How do you answer "Hello, how are you?"', opts:['I am fine, thanks!','I am going','Good night','Thank you bye'], ans:0},
-  {q:'What is "Goodbye" in Portuguese?', opts:['Adeus','Olá','Obrigado','Bom dia'], ans:0}
+const DEFAULT_LESSONS=[
+{id:1,num:"01",title:"INGLÊS BÁSICO NA PONTA DA LÍNGUA",desc:"Saudações e frases essenciais.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80",phrases:["Olá, tudo bem? | Hello, how are you?","Meu nome é... | My name is..."]},
+{id:2,num:"02",title:"INICIANDO UMA CONVERSA",desc:"Como iniciar e manter conversa.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",phrases:["De onde você é? | Where are you from?"]},
+{id:3,num:"03",title:"INGLÊS NO RESTAURANTE",desc:"Pedir comida e conta.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80",phrases:["Quero um café | I want a coffee","A conta, por favor | The bill, please"]},
+{id:4,num:"04",title:"INGLÊS NO AEROPORTO",desc:"Check-in e embarque.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80",phrases:["Onde é o portão? | Where is the gate?"]},
+{id:5,num:"05",title:"INGLÊS NO HOTEL",desc:"Reservar e check-in.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80",phrases:["Tenho uma reserva | I have a reservation"]},
+{id:6,num:"06",title:"INGLÊS NO SUPERMERCADO",desc:"Compras e preços.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80",phrases:["Quanto custa? | How much is this?"]},
+{id:7,num:"07",title:"INGLÊS NO TÁXI / UBER",desc:"Pedir corrida.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1502920514313-52581002a659?w=600&q=80",phrases:["Leve-me para... | Take me to..."]},
+{id:8,num:"08",title:"INGLÊS PEDINDO INFORMAÇÕES NA RUA",desc:"Direções.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80",phrases:["Onde fica...? | Where is...?"]},
+{id:9,num:"09",title:"INGLÊS EM SITUAÇÕES DE EMERGÊNCIA",desc:"Pedir ajuda.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=600&q=80",phrases:["Preciso de ajuda | I need help"]},
+{id:10,num:"10",title:"INGLÊS EM VIAGENS TURÍSTICAS",desc:"Turismo e passeios.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80",phrases:["Posso tirar foto? | Can I take a photo?"]},
+{id:11,num:"11",title:"INGLÊS PEDINDO COMIDA EM CASA (DELIVERY)",desc:"Delivery.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80",phrases:["Quero fazer um pedido | I want to order"]},
+{id:12,num:"12",title:"AULAS BÔNUS",desc:"Extras para ir além!",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80",phrases:["Você consegue! | You can do it!"]},
 ];
-let adminLessons=[
-  {unit:'Unit 1 - Greetings', title:'Lesson 1 - Good morning', q:'How do you say Bom dia?', status:'Publicado'},
-  {unit:'Unit 1 - Greetings', title:'Lesson 2 - Thank you', q:'What does Thank you mean?', status:'Publicado'},
-  {unit:'Unit 2 - Family', title:'Lesson 1 - Father & Mother', q:'What is Pai in English?', status:'Publicado'},
-  {unit:'Unit 2 - Family', title:'Lesson 2 - Brother & Sister', q:'What is Irmão in English?', status:'Rascunho'},
-];
-let clickCount=0;
-function adminClick(){ clickCount++; if(clickCount>=3){ clickCount=0; show('admin-login'); } }
-function show(id){
-  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));
-  let el=document.getElementById('scr-'+id); if(el) el.classList.add('show');
-  document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));
-  window.scrollTo({top:0});
-}
-function startLesson(){ qIndex=0; hearts=5; xp=0; correctCount=0; updateHearts(); show('lesson'); renderQ(); }
-function updateHearts(){ document.getElementById('heartsTop').innerText=hearts; document.getElementById('heartsLesson').innerText=hearts; }
-function renderQ(){
-  let cur=questions[qIndex];
-  document.getElementById('qText').innerText=cur.q;
-  document.getElementById('bar').style.width=((qIndex/questions.length)*100)+'%';
-  let html=''; cur.opts.forEach((o,i)=>{ html+=`<div class="opt" onclick="selectOpt(this,${i})"><span style="width:28px;height:28px;border:2px solid #E5E5E5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px">${['A','B','C','D'][i]}</span> ${o}</div>`; });
-  document.getElementById('options').innerHTML=html;
-  document.getElementById('feedback').style.display='none';
-  document.getElementById('checkBtn').innerText='VERIFICAR'; document.getElementById('checkBtn').onclick=checkAnswer; selected=null;
-}
-function selectOpt(el,i){ document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); selected=i; }
-function checkAnswer(){
-  if(selected===null) return alert('Escolhe uma resposta primeiro, boss!');
-  let cur=questions[qIndex]; let opts=document.querySelectorAll('.opt'); let fb=document.getElementById('feedback');
-  if(selected===cur.ans){ opts[selected].classList.add('correct'); fb.style.display='block'; fb.style.background='#D7FFB8'; fb.style.color='#58A302'; fb.innerText='✅ Correct! +10 XP - Muito bem!'; xp+=10; correctCount++; }
-  else { opts[selected].classList.add('wrong'); opts[cur.ans].classList.add('correct'); hearts--; updateHearts(); fb.style.display='block'; fb.style.background='#FFD7D7'; fb.style.color='#FF4B4B'; fb.innerText='❌ Errado! Resposta certa: '+cur.opts[cur.ans]+' - Perdes 1 coração'; if(hearts<=0){ setTimeout(()=>{ alert('😢 Ficaste sem corações!'); show('home'); },800); return; } }
-  document.getElementById('checkBtn').innerText='CONTINUAR →'; document.getElementById('checkBtn').onclick=nextQ;
-}
-function nextQ(){ qIndex++; if(qIndex>=questions.length){ let acc=Math.round((correctCount/questions.length)*100); document.getElementById('xpWin').innerText=xp; document.getElementById('accWin').innerText=acc+'%'; document.getElementById('heartsWin').innerText='❤️ '+hearts; let st=parseInt(document.getElementById('streakTop').innerText)+1; document.getElementById('streakTop').innerText=st; document.getElementById('bar').style.width='100%'; show('win'); } else renderQ(); }
-// ADMIN
-function loginAdmin(){
-  let u=document.getElementById('adminUser').value; let p=document.getElementById('adminPass').value;
-  if(u==='boss' && p==='1234'){ show('admin'); renderAdminLessons(); } else alert('❌ Errado! Demo: boss / 1234');
-}
-function switchTab(tab){
-  document.getElementById('tab-publish').style.display = tab==='publish'?'block':'none';
-  document.getElementById('tab-lessons').style.display = tab==='lessons'?'block':'none';
-  document.getElementById('tab-settings').style.display = tab==='settings'?'block':'none';
-  document.querySelectorAll('.tab button').forEach(b=>b.classList.remove('active'));
-  document.getElementById('tab-btn-'+tab).classList.add('active');
-}
-function renderAdminLessons(){
-  let html='';
-  adminLessons.forEach((l,i)=>{
-    html+=`<div class="lesson-row"><div style="font-size:24px">📖</div><div style="flex:1"><b style="font-size:13px">${l.title}</b><br><small style="color:#888">${l.unit} • ${l.q}</small><br><span class="badge ${l.status==='Publicado'?'badge-green':'badge-yellow'}">${l.status}</span></div><button class="btn-gray" style="width:auto" onclick="toggleLesson(${i})">${l.status==='Publicado'?'⏸️':'▶️'}</button><button class="btn-red" style="width:auto" onclick="deleteLesson(${i})">🗑️</button></div>`;
-  });
-  document.getElementById('lessonsList').innerHTML=html;
-  document.getElementById('countLessons').innerText=adminLessons.length;
-  document.getElementById('statLessons').innerText=adminLessons.length;
-  // Mostra no App também
-  let box=document.getElementById('adminLessonsBox');
-  if(box){
-    let pub=adminLessons.filter(l=>l.status==='Publicado');
-    box.innerHTML=`<div class="card" style="margin-top:14px;background:#E8F7FF;border-color:#1CB0F6"><b>📖 Novas Lições Publicadas pelo Admin (${pub.length})</b><p style="font-size:12px;margin-top:6px">${pub.map(p=> '✅ '+p.title).join('<br>')}</p></div>`;
-  }
-}
-function previewLesson(){
-  let q=document.getElementById('pubQ').value||'Ex: How do you say Bom dia?';
-  let a=document.getElementById('pubA').value||'Good morning';
-  document.getElementById('previewBox').style.display='block';
-  document.getElementById('previewBox').innerHTML=`<b>👁️ Como o aluno vai ver:</b><br><br><b>${q}</b><br><br>✅ ${a}`;
-}
-function publishLesson(){
-  let unit=document.getElementById('pubUnit').value;
-  let title=document.getElementById('pubTitle').value;
-  let q=document.getElementById('pubQ').value;
-  let a=document.getElementById('pubA').value;
-  let b=document.getElementById('pubB').value||'Opção errada';
-  let c=document.getElementById('pubC').value||'Opção errada';
-  let d=document.getElementById('pubD').value||'Opção errada';
-  if(!title||!q||!a) return alert('⚠️ Preenche Título, Pergunta e Resposta Correta, boss!');
-  adminLessons.unshift({unit, title, q, status:'Publicado'});
-  // Liga Admin -> App: adiciona pergunta nova ao jogo
-  questions.push({q:q, opts:[a,b,c,d], ans:0});
-  renderAdminLessons();
-  alert('🚀 PUBLICADO COM SUCESSO!\n\n'+title+' já está no ar em naulanguetech.co.mz e já aparece no App!');
-  document.getElementById('pubTitle').value=''; document.getElementById('pubQ').value=''; document.getElementById('pubA').value='';
-  switchTab('lessons');
-}
-function toggleLesson(i){ adminLessons[i].status = adminLessons[i].status==='Publicado'?'Rascunho':'Publicado'; renderAdminLessons(); }
-function deleteLesson(i){ if(confirm('Apagar '+adminLessons[i].title+'?')){ adminLessons.splice(i,1); renderAdminLessons(); } }
-renderAdminLessons();
+let lessons=JSON.parse(localStorage.getItem('inb_lessons')||'null')||JSON.parse(JSON.stringify(DEFAULT_LESSONS));
+let done=JSON.parse(localStorage.getItem('inb_done')||'[]');
+let current=null;
+function save(){localStorage.setItem('inb_lessons',JSON.stringify(lessons));localStorage.setItem('inb_done',JSON.stringify(done));}
+function showTab(t){document.getElementById('tabAluno').style.display=t==='aluno'?'block':'none';document.getElementById('tabAdmin').style.display=t==='admin'?'block':'none';document.getElementById('btnAluno').classList.toggle('active',t==='aluno');document.getElementById('btnAdmin').classList.toggle('active',t==='admin');if(t==='admin')renderAdmin();}
+function render(){document.getElementById('lessonsGrid').innerHTML=lessons.map(l=>`<div class="card" onclick="openLesson(${l.id})"><div class="img" style="background-image:url('${l.img}')"><span class="num">${l.num}</span></div><div class="body"><h3>${l.title} ${done.includes(l.id)?'✅':''}</h3><p>MATERIAL DE APOIO INCLUSO</p><div class="tags"><span>📄 PDF</span><span>🎧 ÁUDIO</span></div></div></div>`).join('');let pct=Math.round(done.length/lessons.length*100);document.getElementById('progressTxt').innerText=`Progresso: ${pct}% • ${done.length}/${lessons.length} aulas`;}
+function openLesson(id){current=lessons.find(x=>x.id===id);document.getElementById('player').style.display='block';document.getElementById('pTitle').innerText=current.num+' - '+current.title;document.getElementById('pDesc').innerText=current.desc;document.getElementById('pPhrases').innerHTML=current.phrases.map(p=>`• ${p}`).join('<br>');document.getElementById('audioEl').src=current.audio||'';document.getElementById('pBar').style.width=(done.includes(id)?100:0)+'%';document.getElementById('player').scrollIntoView({behavior:'smooth'});}
+function closePlayer(){document.getElementById('player').style.display='none'}
+function downloadPDF(){if(!current.pdf)return alert('Admin ainda não colocou PDF.');window.open(current.pdf,'_blank');}
+function markDone(){if(!done.includes(current.id)){done.push(current.id);save();render();document.getElementById('pBar').style.width='100%';alert('Parabéns! ✅')}else alert('Já concluída!');}
+function doLogin(){let u=document.getElementById('aUser').value,p=document.getElementById('aPass').value,saved=localStorage.getItem('inb_pass')||'1234';if(u==='admin'&&p===saved){document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdmin();}else document.getElementById('loginMsg').innerText='Senha errada!';}
+function logout(){document.getElementById('loginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden');}
+function renderAdmin(){document.getElementById('adminTable').innerHTML=lessons.map(l=>`<tr><td>${l.num}</td><td>${l.title}</td><td>${l.pdf?'✅':'❌'}</td><td>${l.audio?'✅':'❌'}</td><td><button class="btn btn-dark" onclick="editLesson(${l.id})">Editar</button> <button class="btn btn-red" onclick="delLesson(${l.id})">Apagar</button></td></tr>`).join('');}
+function saveLesson(){let id=document.getElementById('editId').value;let obj={id:id?parseInt(id):Date.now(),num:document.getElementById('fNum').value||'01',title:document.getElementById('fTitle').value||'Nova Aula',desc:document.getElementById('fDesc').value,pdf:document.getElementById('fPdf').value,audio:document.getElementById('fAudio').value,img:document.getElementById('fImg').value||'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80',phrases:document.getElementById('fPhrases').value.split('\n').filter(Boolean)};if(id)lessons=lessons.map(x=>x.id==id?obj:x);else lessons.push(obj);save();render();renderAdmin();clearForm();alert('Salvo! ✅');}
+function editLesson(id){let l=lessons.find(x=>x.id===id);document.getElementById('editId').value=l.id;document.getElementById('fNum').value=l.num;document.getElementById('fTitle').value=l.title;document.getElementById('fDesc').value=l.desc;document.getElementById('fPdf').value=l.pdf;document.getElementById('fAudio').value=l.audio;document.getElementById('fImg').value=l.img;document.getElementById('fPhrases').value=l.phrases.join('\n');window.scrollTo({top:0,behavior:'smooth'});}
+function delLesson(id){if(confirm('Apagar?')){lessons=lessons.filter(x=>x.id!==id);save();render();renderAdmin();}}
+function clearForm(){['editId','fNum','fTitle','fDesc','fPdf','fAudio','fImg','fPhrases'].forEach(i=>document.getElementById(i).value='')}
+function saveConfig(){localStorage.setItem('inb_pass',document.getElementById('cfgPass').value);localStorage.setItem('inb_whats',document.getElementById('cfgWhats').value);alert('Salvo! ✅')}
+function resetData(){if(confirm('Restaurar 12 aulas?')){lessons=JSON.parse(JSON.stringify(DEFAULT_LESSONS));done=[];save();render();renderAdmin();}}
+function exportData(){let b=new Blob([JSON.stringify(lessons,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+render();
 </script>
 </body>
 </html>
