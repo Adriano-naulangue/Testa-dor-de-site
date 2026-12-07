@@ -3,141 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INGLÊS NA BOCA - Inglês do Dia a Dia, Para a Vida Real!</title>
+<title>NAULANGUE TECH - Learn English. Build Your Future.</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#050a14;color:#fff}
-.top{background:linear-gradient(90deg,#0a1428,#0f1f3d);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-bottom:3px solid #e11d2e}
-.logo{display:flex;align-items:center;gap:10px}
-.flag{width:52px;height:52px;border-radius:50%;background:linear-gradient(180deg,#1e3a8a 0 30%,#fff 30% 45%,#b91c1c 45% 60%,#fff 60% 75%,#b91c1c 75%);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #fff}
-.logo h1{font-size:22px;line-height:1}.logo h1 span{color:#e11d2e}
-.hero-text h2{font-size:22px;line-height:1.1}.hero-text h2 span{color:#e11d2e}
-.hero-text p{font-size:13px;opacity:.85}
-.badge{background:#fff;color:#111;border-radius:12px;padding:10px 12px;max-width:210px}
-.badge b{color:#2563eb}.badge small{display:block;font-size:11px}
-.nav{display:flex;gap:8px;padding:12px 16px;background:#07101f;position:sticky;top:0;z-index:10}
-.nav button{padding:10px 18px;border:0;border-radius:999px;cursor:pointer;font-weight:800}
-.nav button.active{background:#e11d2e;color:#fff}.nav button:not(.active){background:#1e293b;color:#fff}
-.wrap{max-width:1180px;margin:auto;padding:16px}
-.section-title{background:#e11d2e;display:inline-flex;gap:10px;padding:8px 14px;border-radius:8px;font-weight:900;font-size:14px}
-.section-title span{background:#000;padding:2px 8px;border-radius:6px}
-.grid{display:grid;grid-template-columns:1fr 280px;gap:16px;margin-top:14px}
-@media(max-width:850px){.grid{grid-template-columns:1fr}}
-.lessons{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-@media(max-width:1000px){.lessons{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){.lessons{grid-template-columns:repeat(2,1fr)}}
-.card{background:#0f1f3d;border:1px solid #1e3a5f;border-radius:14px;overflow:hidden;cursor:pointer}
-.card:hover{transform:translateY(-3px);border-color:#e11d2e}
-.card .img{height:110px;background-size:cover;background-position:center;position:relative}
-.card .img:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
-.card .num{position:absolute;top:8px;left:8px;background:#e11d2e;padding:3px 8px;border-radius:6px;z-index:2;font-size:12px;font-weight:900}
-.card .body{padding:10px;position:relative;margin-top:-28px;z-index:2}
-.card h3{font-size:12px;line-height:1.3;min-height:32px}.card p{font-size:10px;opacity:.75;margin:6px 0}
-.tags{display:flex;gap:5px}.tags span{background:#1e293b;border-radius:999px;padding:4px 7px;font-size:10px;font-weight:700}
-.side{display:flex;flex-direction:column;gap:10px}
-.side-box{border-radius:14px;padding:14px}.side-box h4{font-size:12px}.side-box p{font-size:11px;opacity:.9}
-.blue{background:#1d4ed8}.purple{background:#6d28d9}.gold{background:#a16207}
-.next{font-weight:900;font-size:12px;background:#0f1f3d;padding:10px;border-radius:10px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{display:flex;background:#0a1128;color:#fff;min-height:100vh}
+.sidebar{width:280px;background:#071a4a;padding:20px;position:fixed;height:100vh;overflow-y:auto;left:0;top:0;z-index:10}
+.logo{text-align:center;margin-bottom:15px}
+.logo h1{font-size:28px;line-height:1}
+.logo h1 span{color:#ffb703}
+.logo p{font-size:11px;letter-spacing:2px;color:#8ab4ff;margin-top:5px}
+.logo small{background:#ffb703;color:#071a4a;padding:4px 10px;border-radius:20px;font-weight:bold;display:inline-block;margin-top:8px}
+.menu-group{margin-top:20px}
+.menu-group h3{font-size:12px;color:#ffb703;letter-spacing:1px;margin-bottom:8px;border-bottom:1px solid #223a6e;padding-bottom:5px}
+.menu-group button{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:14px}
+.menu-group button:hover,.menu-group button.active{background:#ffb703;color:#071a4a;font-weight:bold}
+.main{margin-left:280px;flex:1;padding:20px}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:#12275e;padding:14px 18px;border-radius:14px;flex-wrap:wrap;gap:10px}
+.topbar button{background:#ffb703;border:0;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(90deg,#0b3d91,#ffb703);padding:24px;border-radius:16px;margin-top:16px}
+.hero h2{font-size:26px}
+.card{background:#12275e;padding:18px;border-radius:14px;margin-top:16px}
+.card h3{margin-bottom:10px}
+.lesson{background:#fff;color:#111;padding:14px;border-radius:12px;margin-top:10px}
+.lesson b{color:#0b3d91}
+.phrase{font-size:20px;font-weight:bold}
+.btn{background:#0b3d91;color:#fff;border:0;padding:9px 14px;border-radius:20px;cursor:pointer;margin-top:8px}
+.btn-yellow{background:#ffb703;color:#111}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-top:8px}
+.hidden{display:none}
+.badge{background:#25D366;padding:5px 10px;border-radius:20px;font-size:12px;color:#fff;text-decoration:none;display:inline-block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:800px){.sidebar{width:100%;position:relative;height:auto}.main{margin-left:0}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="logo"><div class="flag">🇺🇸</div><h1>INGLÊS<br><span>NA BOCA</span></h1></div>
-  <div class="hero-text"><h2>INGLÊS DO DIA A DIA,<br><span>PARA A VIDA REAL!</span></h2><p>Aprenda inglês prático e use em qualquer situação!</p></div>
-  <div class="badge"><b>MÓDULO 1</b><small>ESTE É APENAS O PRIMEIRO MÓDULO!</small><div style="text-align:right">⭐</div></div>
-</div>
-<div class="nav">
-  <button id="btnAluno" class="active" onclick="showTab('aluno')">🎓 ÁREA DO ALUNO</button>
-  <button id="btnAdmin" onclick="showTab('admin')">🔐 ÁREA ADMIN</button>
-  <span id="progressTxt" style="margin-left:auto;font-size:13px;font-weight:700">Progresso: 0%</span>
-</div>
-<div id="tabAluno" class="wrap">
-  <div class="section-title"><span>MÓDULO 1</span> INGLÊS DO DIA A DIA</div>
-  <div class="grid">
-    <div><div class="lessons" id="lessonsGrid"></div></div>
-    <div class="side">
-      <div class="next">PRÓXIMOS MÓDULOS</div>
-      <div class="side-box blue"><h4>👥 MÓDULO 2</h4><b>INGLÊS PARA COMUNICAÇÃO EFETIVA</b><p>Em breve</p></div>
-      <div class="side-box purple"><h4>💼 MÓDULO 3</h4><b>INGLÊS PARA TRABALHO E NEGÓCIOS</b><p>Em breve</p></div>
-      <div class="side-box gold"><h4>⭐ MÓDULOS BÔNUS</h4><b>CONTEÚDOS EXTRAS PARA IR ALÉM!</b><p>Surpresas e prática extra</p></div>
-    </div>
+
+<div class="sidebar">
+  <div class="logo">
+    <div style="font-size:40px">🎓🌍📖</div>
+    <h1>NAULANGUE<br><span>TECH</span></h1>
+    <p>ENGLISH LEARNING PLATFORM</p>
+    <small>Learn English. Build Your Future.</small>
+    <p id="userInfo" style="margin-top:10px;font-size:13px;color:#fff">Visitante - Faça Login</p>
   </div>
-  <div class="player" id="player" style="background:#fff;color:#111;border-radius:16px;padding:18px;margin-top:16px;display:none">
-    <h2 id="pTitle"></h2><p id="pDesc" style="font-size:13px;color:#555"></p>
-    <div style="height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:8px 0"><i id="pBar" style="display:block;height:100%;background:#16a34a;width:0%"></i></div>
-    <audio id="audioEl" controls style="width:100%;margin:12px 0"></audio>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button style="padding:11px 16px;border:0;border-radius:10px;font-weight:800;background:#e11d2e;color:#fff;cursor:pointer" onclick="downloadPDF()">📄 Baixar PDF</button>
-      <button style="padding:11px 16px;border:0;border-radius:10px;font-weight:800;background:#16a34a;color:#fff;cursor:pointer" onclick="markDone()">✅ Marcar como Concluída</button>
-      <button style="padding:11px 16px;border:0;border-radius:10px;font-weight:800;background:#111;color:#fff;cursor:pointer" onclick="closePlayer()">Fechar</button>
-    </div>
-    <div style="margin-top:14px;background:#f1f5f9;padding:14px;border-radius:12px"><b>📝 Frases da aula:</b><div id="pPhrases" style="font-size:14px;line-height:1.7"></div></div>
+
+  <div class="menu-group"><h3>INICIANTE</h3>
+    <button onclick="show('abecedario')">🔤 Abecedário</button>
+    <button onclick="show('dialogo')">💬 Diálogo</button>
+    <button onclick="show('numeracao')">🔢 Numeração</button>
+    <button onclick="show('verbos')">📝 Verbos</button>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;background:#0a1428;border-radius:16px;padding:16px;margin-top:16px;border:1px solid #1e293b">
-    <div><h4>TODAS AS AULAS COM MATERIAL INCLUSO!</h4><p style="font-size:11px;opacity:.8">Apostilas com vocabulário, frases e exercícios.</p></div>
-    <div><h4>📄 MATERIAL EM PDF</h4><p style="font-size:11px;opacity:.8">Baixa e estuda offline.</p></div>
-    <div><h4>🎧 AULAS EM ÁUDIO</h4><p style="font-size:11px;opacity:.8">Pratica escuta e pronúncia.</p></div>
+  <div class="menu-group"><h3>CURSOS</h3>
+    <button onclick="show('basico')">📗 Básico</button>
+    <button onclick="show('intermediario')">📘 Intermediário</button>
+    <button onclick="show('medio')">📙 Médio</button>
   </div>
-  <div style="text-align:center;padding:14px"><b style="font-size:22px">APRENDA MAIS. FALE MAIS. <span style="color:#e11d2e">VIVA MAIS!</span></b></div>
+  <div class="menu-group"><h3>PUBLICIDADE</h3>
+    <button onclick="show('frases')">⭐ Frases do Dia</button>
+    <button onclick="show('publicacoes')">📢 Publicações</button>
+  </div>
+  <div class="menu-group"><h3>APRENDER AGORA</h3>
+    <button onclick="show('pratica')">🎤 Sala de Aula Prática</button>
+    <button onclick="show('simples')">📖 Sala de Aulas Simples</button>
+  </div>
+  <div class="menu-group"><h3>AJUDA</h3>
+    <button onclick="show('comentarios')">💬 Comentários</button>
+    <button onclick="show('admin')">👨‍🏫 Conversa com Admin</button>
+    <button onclick="show('termos')">📜 Termos do Site</button>
+  </div>
+  <div class="menu-group"><h3>MEU PERFIL</h3>
+    <button onclick="show('perfil')">👤 Meu Perfil</button>
+    <button onclick="show('historico')">🕘 Histórico de Aula que Leu</button>
+    <button onclick="show('favoritos')">❤️ Favoritos</button>
+  </div>
 </div>
 
-<div id="tabAdmin" class="wrap" style="display:none">
-  <style>input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff;margin:6px 0}label{font-size:12px;font-weight:700}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #1e293b;text-align:left}th{background:#111827}.card-admin{background:#0f1f3d;border:1px solid #1e293b;border-radius:16px;padding:16px;margin-top:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{padding:11px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer}.btn-red{background:#e11d2e;color:#fff}.btn-dark{background:#111;color:#fff}.btn-green{background:#16a34a;color:#fff}.hidden{display:none!important}</style>
-  <div id="loginBox" style="max-width:420px;margin:30px auto;background:#0f1f3d;padding:22px;border-radius:16px;text-align:center">
-    <h2>🔐 Login Admin</h2><p style="font-size:13px;opacity:.8">Usuário: <b>admin</b> • Senha: <b>1234</b></p>
-    <input id="aUser" value="admin"><input id="aPass" type="password" value="1234">
-    <button class="btn btn-red" style="width:100%" onclick="doLogin()">Entrar</button><p id="loginMsg" style="color:#f87171;font-size:13px"></p>
+<div class="main">
+  <div class="topbar">
+    <b>🌍 NAULANGUE TECH - Montepuez</b>
+    <div><button onclick="show('login')">LOGIN / CRIAR CONTA</button> <button onclick="logout()" style="background:#fff">Sair</button></div>
   </div>
-  <div id="adminPanel" class="hidden">
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-red" onclick="logout()">Sair</button><button class="btn btn-green" onclick="resetData()">🔄 Restaurar Aulas</button><button class="btn btn-dark" onclick="exportData()">⬇️ Backup</button></div>
-    <div class="card-admin"><h3>⚙️ Configurações</h3><div class="row"><div><label>Senha Admin</label><input id="cfgPass" value="1234"></div><div><label>WhatsApp</label><input id="cfgWhats" placeholder="https://wa.me/258..."></div></div><button class="btn btn-red" onclick="saveConfig()">Salvar</button></div>
-    <div class="card-admin"><h3>➕ Adicionar / Editar Aula</h3>
-      <input type="hidden" id="editId">
-      <div class="row"><div><label>Número</label><input id="fNum" type="number" placeholder="01"></div><div><label>Título</label><input id="fTitle" placeholder="Ex: INGLÊS NO RESTAURANTE"></div></div>
-      <label>Descrição</label><textarea id="fDesc" rows="2"></textarea>
-      <div class="row"><div><label>Link PDF</label><input id="fPdf" placeholder="https://...pdf"></div><div><label>Link Áudio MP3</label><input id="fAudio" placeholder="https://...mp3"></div></div>
-      <div class="row"><div><label>Imagem (link)</label><input id="fImg" placeholder="https://...jpg"></div><div><label>Frases (PT | EN por linha)</label><textarea id="fPhrases" rows="3" placeholder="Quero um café | I want a coffee"></textarea></div></div>
-      <button class="btn btn-green" onclick="saveLesson()">💾 Salvar Aula</button> <button class="btn btn-dark" onclick="clearForm()">Limpar</button>
+
+  <!-- INICIO - PUBLICO -->
+  <div id="inicio" class="page">
+    <div class="hero"><h2>Learn English. Build Your Future. 🚀</h2><p>Aprende Inglês do zero, mesmo sem conta. Começa hoje!</p><button class="btn btn-yellow" onclick="show('frases')">Ver Frases do Dia →</button> <button class="btn" onclick="show('login')">Criar Conta Grátis</button></div>
+    <div class="card"><h3>⭐ Frase do Dia - Público para todos</h3><div class="lesson"><p class="phrase">"Hello, how are you?"</p><p>Olá, como estás?</p><p>🔊 Pronúncia: Hé-lou, hau ar iú?</p><button class="btn" onclick="fav('Hello, how are you?')">❤️ Marcar como Favorito</button></div></div>
+    <div class="card"><h3>📢 Publicações - Público</h3><div class="lesson"><b>🔥 Novidade!</b><p>Inscrições abertas para o Curso Básico em Montepuez. Vagas limitadas!</p><small>Hoje • Naulangue Tech</small></div><div class="lesson"><b>📚 Dica de Inglês</b><p>Não digas "I am have" - diz "I have". Ex: I have a book.</p></div></div>
+  </div>
+
+  <!-- PAGINAS DE AULA -->
+  <div id="abecedario" class="page hidden"><div class="card"><h3>🔤 Abecedário</h3><div class="lesson"><b>A - Apple</b> (Maçã) • <b>B - Ball</b> (Bola) • <b>C - Cat</b> (Gato) • <b>D - Dog</b> (Cão) • <b>E - Elephant</b> (Elefante)<br><br>Completo: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z<button class="btn" onclick="mark('Abecedário')">✅ Marcar como Lido</button> <button class="btn" onclick="fav('Abecedário')">❤️ Favorito</button></div></div></div>
+  <div id="dialogo" class="page hidden"><div class="card"><h3>💬 Diálogo</h3><div class="lesson"><p><b>Anna:</b> Good morning! What's your name?</p><p><b>João:</b> Good morning! My name is João.</p><p><b>Anna:</b> Nice to meet you!</p><button class="btn" onclick="mark('Diálogo')">✅ Marcar como Lido</button></div></div></div>
+  <div id="numeracao" class="page hidden"><div class="card"><h3>🔢 Numeração</h3><div class="lesson">1-One, 2-Two, 3-Three, 4-Four, 5-Five, 6-Six, 7-Seven, 8-Eight, 9-Nine, 10-Ten, 20-Twenty, 100-One hundred<button class="btn" onclick="mark('Numeração')">✅ Marcar como Lido</button></div></div></div>
+  <div id="verbos" class="page hidden"><div class="card"><h3>📝 Verbos</h3><div class="lesson">To be - Ser/Estar: I am, You are, He is<br>To have - Ter: I have, You have<br>To go - Ir: I go to school<button class="btn" onclick="mark('Verbos')">✅ Marcar como Lido</button></div></div></div>
+  <div id="basico" class="page hidden"><div class="card"><h3>📗 Curso Básico</h3><div class="lesson">Aula 1: Greetings - Hello, Good morning, Goodbye<br>Aula 2: My Family - Mother, Father, Brother, Sister<button class="btn" onclick="mark('Curso Básico')">✅ Marcar como Lido</button></div></div></div>
+  <div id="intermediario" class="page hidden"><div class="card"><h3>📘 Intermediário</h3><div class="lesson">Present Continuous: I am studying English now.<br>Past Simple: I studied yesterday.</div></div></div>
+  <div id="medio" class="page hidden"><div class="card"><h3>📙 Médio</h3><div class="lesson">Conversation, Interview English, Business English.</div></div></div>
+  <div id="frases" class="page hidden"><div class="card"><h3>⭐ Frases do Dia</h3><div class="lesson"><p class="phrase">"I want to learn English"</p><p>Eu quero aprender Inglês</p></div><div class="lesson"><p class="phrase">"Thank you very much"</p><p>Muito obrigado</p></div></div></div>
+  <div id="publicacoes" class="page hidden"><div class="card"><h3>📢 Publicações</h3><div class="lesson"><b>Motivação do dia:</b> Every day you learn, your future grows! 🌱</div></div></div>
+  <div id="pratica" class="page hidden"><div class="card"><h3>🎤 Sala de Aula Prática</h3><div class="lesson"><p>Pratica: Repete em voz alta: <b>"My name is..."</b></p><p>Exercício: Completa: I ___ a student. (am)</p><input placeholder="Escreve a tua resposta..."><button class="btn">Enviar Resposta</button></div></div></div>
+  <div id="simples" class="page hidden"><div class="card"><h3>📖 Sala de Aulas Simples</h3><div class="lesson">Aula simples com texto e imagens. Ideal para iniciantes.</div></div></div>
+  <div id="comentarios" class="page hidden"><div class="card"><h3>💬 Comentários</h3><textarea id="coment" placeholder="Escreve o teu comentário..."></textarea><button class="btn" onclick="addComment()">Publicar Comentário</button><div id="listaComent"></div></div></div>
+  <div id="admin" class="page hidden"><div class="card"><h3>👨‍🏫 Conversa com Admin</h3><p>Precisas de ajuda? Fala com o Admin no WhatsApp:</p><br><a class="badge" href="https://wa.me/258840000000" target="_blank">💬 Abrir WhatsApp do Admin</a><p style="margin-top:10px;font-size:13px">Troca o número 258840000000 pelo teu número real no código.</p></div></div>
+  <div id="termos" class="page hidden"><div class="card"><h3>📜 Termos do Site</h3><p>1. Este site é para aprender Inglês.<br>2. Respeita os outros estudantes nos comentários.<br>3. As aulas são para uso pessoal.<br>4. Naulangue Tech - Montepuez, Cabo Delgado.</p></div></div>
+
+  <!-- LOGIN / CRIAR CONTA -->
+  <div id="login" class="page hidden"><div class="card"><h3>🔐 LOGIN / CRIAR CONTA</h3>
+    <div class="grid">
+      <div class="lesson"><b>Criar Conta</b><input id="nome" placeholder="Nome Completo"><input id="email" placeholder="Número / E-mail (ex: 84 000 0000 ou email@gmail.com)"><input id="nasc" type="date"><input id="pass" type="password" placeholder="Palavra-passe"><button class="btn btn-yellow" onclick="criarConta()">Criar Conta</button></div>
+      <div class="lesson"><b>Entrar</b><input id="loginEmail" placeholder="Número / E-mail"><input id="loginPass" type="password" placeholder="Palavra-passe"><button class="btn" onclick="entrar()">Entrar</button><p id="msgLogin" style="margin-top:10px;color:green"></p></div>
     </div>
-    <div class="card-admin"><h3>📚 Todas as Aulas</h3><div style="overflow:auto"><table><thead><tr><th>Nº</th><th>Título</th><th>PDF</th><th>Áudio</th><th>Ações</th></tr></thead><tbody id="adminTable"></tbody></table></div></div>
-  </div>
+  </div></div>
+
+  <div id="perfil" class="page hidden"><div class="card"><h3>👤 Meu Perfil</h3><div id="perfilInfo" class="lesson">Cria conta para ver o teu perfil.</div></div></div>
+  <div id="historico" class="page hidden"><div class="card"><h3>🕘 Histórico de Aula que Leu</h3><div id="histList" class="lesson">Ainda não leste nenhuma aula.</div></div></div>
+  <div id="favoritos" class="page hidden"><div class="card"><h3>❤️ Favoritos</h3><div id="favList" class="lesson">Ainda não tens favoritos.</div></div></div>
+
 </div>
+
 <script>
-const DEFAULT_LESSONS=[
-{id:1,num:"01",title:"INGLÊS BÁSICO NA PONTA DA LÍNGUA",desc:"Saudações e frases essenciais.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&q=80",phrases:["Olá, tudo bem? | Hello, how are you?","Meu nome é... | My name is..."]},
-{id:2,num:"02",title:"INICIANDO UMA CONVERSA",desc:"Como iniciar e manter conversa.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",phrases:["De onde você é? | Where are you from?"]},
-{id:3,num:"03",title:"INGLÊS NO RESTAURANTE",desc:"Pedir comida e conta.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80",phrases:["Quero um café | I want a coffee","A conta, por favor | The bill, please"]},
-{id:4,num:"04",title:"INGLÊS NO AEROPORTO",desc:"Check-in e embarque.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&q=80",phrases:["Onde é o portão? | Where is the gate?"]},
-{id:5,num:"05",title:"INGLÊS NO HOTEL",desc:"Reservar e check-in.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80",phrases:["Tenho uma reserva | I have a reservation"]},
-{id:6,num:"06",title:"INGLÊS NO SUPERMERCADO",desc:"Compras e preços.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=600&q=80",phrases:["Quanto custa? | How much is this?"]},
-{id:7,num:"07",title:"INGLÊS NO TÁXI / UBER",desc:"Pedir corrida.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1502920514313-52581002a659?w=600&q=80",phrases:["Leve-me para... | Take me to..."]},
-{id:8,num:"08",title:"INGLÊS PEDINDO INFORMAÇÕES NA RUA",desc:"Direções.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80",phrases:["Onde fica...? | Where is...?"]},
-{id:9,num:"09",title:"INGLÊS EM SITUAÇÕES DE EMERGÊNCIA",desc:"Pedir ajuda.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1587745416684-47953f16f02f?w=600&q=80",phrases:["Preciso de ajuda | I need help"]},
-{id:10,num:"10",title:"INGLÊS EM VIAGENS TURÍSTICAS",desc:"Turismo e passeios.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=600&q=80",phrases:["Posso tirar foto? | Can I take a photo?"]},
-{id:11,num:"11",title:"INGLÊS PEDINDO COMIDA EM CASA (DELIVERY)",desc:"Delivery.",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80",phrases:["Quero fazer um pedido | I want to order"]},
-{id:12,num:"12",title:"AULAS BÔNUS",desc:"Extras para ir além!",pdf:"",audio:"",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80",phrases:["Você consegue! | You can do it!"]},
-];
-let lessons=JSON.parse(localStorage.getItem('inb_lessons')||'null')||JSON.parse(JSON.stringify(DEFAULT_LESSONS));
-let done=JSON.parse(localStorage.getItem('inb_done')||'[]');
-let current=null;
-function save(){localStorage.setItem('inb_lessons',JSON.stringify(lessons));localStorage.setItem('inb_done',JSON.stringify(done));}
-function showTab(t){document.getElementById('tabAluno').style.display=t==='aluno'?'block':'none';document.getElementById('tabAdmin').style.display=t==='admin'?'block':'none';document.getElementById('btnAluno').classList.toggle('active',t==='aluno');document.getElementById('btnAdmin').classList.toggle('active',t==='admin');if(t==='admin')renderAdmin();}
-function render(){document.getElementById('lessonsGrid').innerHTML=lessons.map(l=>`<div class="card" onclick="openLesson(${l.id})"><div class="img" style="background-image:url('${l.img}')"><span class="num">${l.num}</span></div><div class="body"><h3>${l.title} ${done.includes(l.id)?'✅':''}</h3><p>MATERIAL DE APOIO INCLUSO</p><div class="tags"><span>📄 PDF</span><span>🎧 ÁUDIO</span></div></div></div>`).join('');let pct=Math.round(done.length/lessons.length*100);document.getElementById('progressTxt').innerText=`Progresso: ${pct}% • ${done.length}/${lessons.length} aulas`;}
-function openLesson(id){current=lessons.find(x=>x.id===id);document.getElementById('player').style.display='block';document.getElementById('pTitle').innerText=current.num+' - '+current.title;document.getElementById('pDesc').innerText=current.desc;document.getElementById('pPhrases').innerHTML=current.phrases.map(p=>`• ${p}`).join('<br>');document.getElementById('audioEl').src=current.audio||'';document.getElementById('pBar').style.width=(done.includes(id)?100:0)+'%';document.getElementById('player').scrollIntoView({behavior:'smooth'});}
-function closePlayer(){document.getElementById('player').style.display='none'}
-function downloadPDF(){if(!current.pdf)return alert('Admin ainda não colocou PDF.');window.open(current.pdf,'_blank');}
-function markDone(){if(!done.includes(current.id)){done.push(current.id);save();render();document.getElementById('pBar').style.width='100%';alert('Parabéns! ✅')}else alert('Já concluída!');}
-function doLogin(){let u=document.getElementById('aUser').value,p=document.getElementById('aPass').value,saved=localStorage.getItem('inb_pass')||'1234';if(u==='admin'&&p===saved){document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');renderAdmin();}else document.getElementById('loginMsg').innerText='Senha errada!';}
-function logout(){document.getElementById('loginBox').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden');}
-function renderAdmin(){document.getElementById('adminTable').innerHTML=lessons.map(l=>`<tr><td>${l.num}</td><td>${l.title}</td><td>${l.pdf?'✅':'❌'}</td><td>${l.audio?'✅':'❌'}</td><td><button class="btn btn-dark" onclick="editLesson(${l.id})">Editar</button> <button class="btn btn-red" onclick="delLesson(${l.id})">Apagar</button></td></tr>`).join('');}
-function saveLesson(){let id=document.getElementById('editId').value;let obj={id:id?parseInt(id):Date.now(),num:document.getElementById('fNum').value||'01',title:document.getElementById('fTitle').value||'Nova Aula',desc:document.getElementById('fDesc').value,pdf:document.getElementById('fPdf').value,audio:document.getElementById('fAudio').value,img:document.getElementById('fImg').value||'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80',phrases:document.getElementById('fPhrases').value.split('\n').filter(Boolean)};if(id)lessons=lessons.map(x=>x.id==id?obj:x);else lessons.push(obj);save();render();renderAdmin();clearForm();alert('Salvo! ✅');}
-function editLesson(id){let l=lessons.find(x=>x.id===id);document.getElementById('editId').value=l.id;document.getElementById('fNum').value=l.num;document.getElementById('fTitle').value=l.title;document.getElementById('fDesc').value=l.desc;document.getElementById('fPdf').value=l.pdf;document.getElementById('fAudio').value=l.audio;document.getElementById('fImg').value=l.img;document.getElementById('fPhrases').value=l.phrases.join('\n');window.scrollTo({top:0,behavior:'smooth'});}
-function delLesson(id){if(confirm('Apagar?')){lessons=lessons.filter(x=>x.id!==id);save();render();renderAdmin();}}
-function clearForm(){['editId','fNum','fTitle','fDesc','fPdf','fAudio','fImg','fPhrases'].forEach(i=>document.getElementById(i).value='')}
-function saveConfig(){localStorage.setItem('inb_pass',document.getElementById('cfgPass').value);localStorage.setItem('inb_whats',document.getElementById('cfgWhats').value);alert('Salvo! ✅')}
-function resetData(){if(confirm('Restaurar 12 aulas?')){lessons=JSON.parse(JSON.stringify(DEFAULT_LESSONS));done=[];save();render();renderAdmin();}}
-function exportData(){let b=new Blob([JSON.stringify(lessons,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-render();
+let user = JSON.parse(localStorage.getItem('nt_user')||'null');
+let hist = JSON.parse(localStorage.getItem('nt_hist')||'[]');
+let favs = JSON.parse(localStorage.getItem('nt_favs')||'[]');
+function show(id){
+  let paginas=['inicio','abecedario','dialogo','numeracao','verbos','basico','intermediario','medio','frases','publicacoes','pratica','simples','comentarios','admin','termos','login','perfil','historico','favoritos'];
+  // Publico: inicio, frases, publicacoes. Resto precisa conta
+  let publico=['inicio','frases','publicacoes','login','termos'];
+  if(!publico.includes(id) && !user){ alert('Cria conta ou faz login para ver esta aula!'); id='login'; }
+  paginas.forEach(p=>document.getElementById(p).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if(id==='perfil') document.getElementById('perfilInfo').innerHTML = user ? `<b>${user.nome}</b><br>${user.email}<br>Nascimento: ${user.nasc}` : 'Cria conta';
+  if(id==='historico') document.getElementById('histList').innerHTML = hist.length? hist.map(h=>'✅ '+h).join('<br>') : 'Ainda não leste nenhuma aula.';
+  if(id==='favoritos') document.getElementById('favList').innerHTML = favs.length? favs.map(f=>'❤️ '+f).join('<br>') : 'Ainda não tens favoritos.';
+  window.scrollTo(0,0);
+}
+function criarConta(){
+  let nome=document.getElementById('nome').value, email=document.getElementById('email').value, nasc=document.getElementById('nasc').value, pass=document.getElementById('pass').value;
+  if(!nome||!email||!pass){alert('Preenche Nome, Número/E-mail e Palavra-passe');return;}
+  user={nome,email,nasc,pass}; localStorage.setItem('nt_user',JSON.stringify(user)); localStorage.setItem('nt_users_'+email,JSON.stringify(user));
+  document.getElementById('userInfo').innerText='Olá, '+nome+' ✅'; alert('Conta criada com sucesso! Bem-vindo '+nome); show('inicio');
+}
+function entrar(){
+  let email=document.getElementById('loginEmail').value, pass=document.getElementById('loginPass').value;
+  let saved=JSON.parse(localStorage.getItem('nt_users_'+email)||'null');
+  if(saved && saved.pass===pass){user=saved; localStorage.setItem('nt_user',JSON.stringify(user)); document.getElementById('userInfo').innerText='Olá, '+user.nome+' ✅'; alert('Bem-vindo de volta '+user.nome); show('inicio');}
+  else document.getElementById('msgLogin').innerText='Conta não encontrada. Cria conta primeiro.';
+}
+function logout(){localStorage.removeItem('nt_user'); user=null; document.getElementById('userInfo').innerText='Visitante - Faça Login'; show('inicio');}
+function mark(aula){ if(!hist.includes(aula)){hist.push(aula); localStorage.setItem('nt_hist',JSON.stringify(hist));} alert('Aula "'+aula+'" marcada como lida!'); }
+function fav(item){ if(!favs.includes(item)){favs.push(item); localStorage.setItem('nt_favs',JSON.stringify(favs)); alert('Adicionado aos favoritos!');} else alert('Já está nos favoritos'); }
+function addComment(){ let t=document.getElementById('coment').value; if(!t) return; document.getElementById('listaComent').innerHTML+='<div class="lesson">💬 '+t+'</div>'; document.getElementById('coment').value=''; }
+if(user) document.getElementById('userInfo').innerText='Olá, '+user.nome+' ✅';
 </script>
 </body>
 </html>
