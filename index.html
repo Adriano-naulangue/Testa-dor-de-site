@@ -3,215 +3,291 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>M-Card Wallet</title>
+<title>NAULANGUE TECH - English Learning Platform</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#0a0f1e;color:#fff;display:flex;justify-content:center}
-.phone{width:100%;max-width:430px;min-height:100vh;background:#0d1326;position:relative;padding-bottom:90px;overflow:hidden}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 8px}
-.top b{font-size:18px}.top span{font-size:22px}
-.page{display:none;padding:0 18px}.page.active{display:block;animation:fade .25s}
+body{background:#060d1f;color:#fff;display:flex;min-height:100vh}
+button{cursor:pointer}
+.sidebar{width:290px;background:#071a4a;padding:16px;position:fixed;height:100vh;overflow-y:auto;z-index:20;border-right:2px solid #ffb703}
+.logo{text-align:center;background:#fff;border-radius:16px;padding:10px;cursor:pointer;user-select:none}
+.logo h2{color:#071a4a;line-height:1}.logo h2 span{color:#ffb703}
+.logo p{color:#071a4a;font-weight:bold;font-size:12px;margin-top:4px}
+.logo small{color:#888;font-size:10px}
+.userbox{background:#12275e;padding:12px;border-radius:14px;margin-top:12px;text-align:center}
+.userbox b{color:#ffb703}
+.group{margin-top:18px}.group h3{font-size:11px;color:#ffb703;border-bottom:1px solid #223a6e;padding-bottom:6px;margin-bottom:6px}
+.group button{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:11px 10px;border-radius:10px;display:flex;gap:8px}
+.group button:hover,.group button.on{background:#ffb703;color:#071a4a;font-weight:bold}
+.hide{display:none!important}
+.main{margin-left:290px;flex:1;padding:18px;width:100%;max-width:1100px}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:#12275e;padding:14px 16px;border-radius:16px;gap:10px;flex-wrap:wrap}
+.topbar button{background:#ffb703;border:0;padding:10px 16px;border-radius:20px;font-weight:bold}
+.topbar .menuBtn{display:none;background:#1a6cff;color:#fff}
+.page{display:none;animation:fade .25s}.page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.card{background:linear-gradient(135deg,#1a6cff,#0a3dcc);border-radius:20px;padding:18px;margin:14px 0;position:relative}
-.card.orange{background:linear-gradient(135deg,#ffb703,#ff7a00)}
-.card.purple{background:linear-gradient(135deg,#b5179e,#6a00ff)}
-.card small{opacity:.85}.card h2{font-size:24px;margin:6px 0}.card h3{letter-spacing:2px;margin:8px 0}
-.row{display:flex;justify-content:space-between;align-items:center}
-.badge{background:#ffffff22;padding:6px 12px;border-radius:20px;font-size:12px}
-.tabs{display:flex;background:#1a2340;padding:4px;border-radius:20px;margin:12px 0}
-.tabs button{flex:1;border:0;padding:10px;border-radius:16px;background:transparent;color:#aaa;cursor:pointer;font-weight:bold}
-.tabs button.on{background:#1a6cff;color:#fff}
-.chart{background:#161e3a;border-radius:16px;padding:16px;margin:12px 0}
-.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:14px}
-.bars div{flex:1;border-radius:8px 8px 0 0}
-.donut{width:130px;height:130px;border-radius:50%;background:conic-gradient(#1a6cff 0 20%,#ffb703 20% 45%,#ff4d6d 45% 70%,#00c9a7 70% 100%);margin:16px auto;display:flex;align-items:center;justify-content:center}
-.donut b{background:#161e3a;width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px}
-.list{background:#161e3a;border-radius:16px;padding:8px;margin:12px 0}
-.item{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #ffffff11;cursor:pointer}
-.item:last-child{border:0}
-.avatar{width:44px;height:44px;border-radius:50%;background:#1a6cff;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.avatar.red{background:#ff4d6d}.avatar.yellow{background:#ffb703}.avatar.green{background:#00c9a7}.avatar.purple{background:#9b5cff}
-.item small{color:#8a94b5}.item b{margin-left:auto;text-align:right}
-.item b span{display:block;font-size:11px;font-weight:normal}
-input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #2a355a;background:#161e3a;color:#fff;margin-top:10px;outline:none}
-.btn{width:100%;background:#1a6cff;color:#fff;border:0;padding:15px;border-radius:16px;font-weight:bold;margin-top:14px;cursor:pointer;font-size:15px}
-.btn:active{opacity:.85}
-.btn-outline{background:transparent;border:1px solid #2a355a}
-.qr{background:#fff;border-radius:16px;padding:18px;margin:14px 0;text-align:center;color:#111}
-.qr div{font-size:80px}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.keypad button{background:#1a2340;color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;cursor:pointer}
-.pin-dots{display:flex;justify-content:center;gap:10px;margin:14px 0}
-.pin-dots i{width:14px;height:14px;border-radius:50%;background:#2a355a;display:block}
-.pin-dots i.on{background:#1a6cff}
-.profile{text-align:center;padding:10px}
-.profile .big{width:84px;height:84px;font-size:36px;margin:0 auto}
-.switch{width:44px;height:24px;background:#2a355a;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}
-.switch:after{content:'';position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.2s}
-.switch.on{background:#1a6cff}.switch.on:after{left:22px}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#141b33;display:flex;padding:10px 6px 14px;border-top:1px solid #ffffff11;z-index:10}
-.nav button{flex:1;background:transparent;border:0;color:#8a94b5;font-size:11px;cursor:pointer}
-.nav button span{display:block;font-size:20px;margin-bottom:3px}
-.nav button.on{color:#1a6cff}
-.success{text-align:center;padding:20px}.success .ok{width:70px;height:70px;background:#00c9a7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:10px auto}
+.hero{background:linear-gradient(90deg,#0b3d91,#1a6cff,#ffb703);padding:26px;border-radius:18px;margin-top:16px}
+.hero h1{font-size:28px}.hero p{margin:10px 0}
+.card{background:#12275e;padding:18px;border-radius:16px;margin-top:14px}
+.lesson{background:#fff;color:#111;padding:18px;border-radius:14px;margin-top:12px;line-height:1.7}
+.lesson h3{color:#0b3d91}
+input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ccc;margin-top:8px;background:#fff;color:#111}
+.btn{background:#0b3d91;color:#fff;border:0;padding:13px 18px;border-radius:20px;font-weight:bold;margin-top:10px}
+.btn-yellow{background:#ffb703;color:#111}.btn-big{width:100%;padding:15px;font-size:16px}.btn-red{background:#ff4d6d}.btn-green{background:#00c9a7}.btn-ghost{background:#223a6e}
+.chip{display:inline-block;background:#223a6e;padding:6px 12px;border-radius:20px;font-size:12px;margin:3px}.chip.done{background:#00c9a7;color:#111;font-weight:bold}
+.stat{display:flex;gap:12px;flex-wrap:wrap}.stat div{flex:1;min-width:130px;background:#0a1f4d;padding:16px;border-radius:14px;text-align:center}.stat b{font-size:22px;color:#ffb703}
+.opt{display:block;width:100%;text-align:left;background:#f1f5ff;border:2px solid #ddd;padding:14px;border-radius:12px;margin-top:8px;font-size:15px}
+.opt.correct{background:#d4edda;border-color:#00c9a7}.opt.wrong{background:#f8d7da;border-color:#ff4d6d}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.wordbank button{background:#1a6cff;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold}
+.answer{min-height:48px;background:#fff3cd;border:2px dashed #ffb703;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px}.answer span{background:#071a4a;color:#fff;padding:6px 12px;border-radius:16px}
+.prog{height:12px;background:#223a6e;border-radius:20px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:#ffb703}
+.table{width:100%;border-collapse:collapse;margin-top:10px}.table td,.table th{padding:10px;border-bottom:1px solid #ffffff22;text-align:left;font-size:14px}
+.ad-box{border:2px dashed #ffb703;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+.ad-box img{max-width:100%;border-radius:10px}
+@media(max-width:850px){.sidebar{left:-300px;transition:.3s}.sidebar.open{left:0}.main{margin-left:0}.topbar .menuBtn{display:block}.hero h1{font-size:22px}}
 </style>
 </head>
 <body>
-<div class="phone">
 
-<div class="top"><b id="title">Statistics</b><span>🔔</span></div>
-
-<!-- ============ 1. ESTATÍSTICAS ============ -->
-<div id="stats" class="page active">
-  <div class="tabs"><button class="on" onclick="tab(this,'grafBar')">Income</button><button onclick="tab(this,'grafLine')">Expense</button></div>
-  <div class="chart">
-    <div class="row"><b>Statistics Graph</b><span>Monthly ▾</span></div>
-    <div id="grafBar"><div class="bars"><div style="height:40%;background:#1a6cff"></div><div style="height:70%;background:#ff4d6d"></div><div style="height:50%;background:#1a6cff"></div><div style="height:85%;background:#ff4d6d"></div><div style="height:60%;background:#1a6cff"></div><div style="height:95%;background:#ff4d6d"></div><div style="height:55%;background:#1a6cff"></div></div></div>
-    <div id="grafLine" style="display:none;text-align:center;font-size:40px;padding:20px">📈<p style="font-size:13px;color:#8a94b5">Income subindo • Expense estável</p></div>
-    <div class="row" style="margin-top:12px"><div><small>Income</small><h3 style="color:#1a6cff">$2471.40</h3></div><div style="text-align:right"><small>Expense</small><h3 style="color:#ff4d6d">$2348.70</h3></div></div>
+<div class="sidebar" id="sidebar">
+  <!-- 5 TOQUES AQUI = ABRE ADMIN -->
+  <div class="logo" id="logoBtn" onclick="tocarLogo()">
+    <div style="font-size:42px">🌍📖🎓</div>
+    <h2>NAULANGUE<br><span>TECH</span></h2>
+    <p>Learn English. Build Your Future.</p>
+    <small id="logoHint">Toque 5x para Admin</small>
   </div>
-  <div class="chart"><b>Donut - Gastos</b><div class="donut"><b>20%<br>Food</b></div><div class="row"><small>🔵 Salary 20%</small><small>🟡 Food 40%</small></div><div class="row" style="margin-top:6px"><small>🔴 Shopping 20%</small><small>🟢 E-Wallet 20%</small></div></div>
-  <b>Transactions</b>
-  <div class="list">
-    <div class="item" onclick="go('trans')"><div class="avatar">D</div><div><b style="margin:0">Darren Kuhlman</b><br><small>Today • 09:45 AM</small></div><b>-$120<span>Income</span></b></div>
-    <div class="item"><div class="avatar red">N</div><div><b style="margin:0">Netflix</b><br><small>Yesterday</small></div><b>-$21<span>Expense</span></b></div>
+  <div class="userbox" id="userBox">👤 <b>Visitante</b><br><small>Faça login para estudar</small></div>
+
+  <div class="group"><h3>• INICIANTE</h3>
+    <button onclick="nav(this,'abecedario')">🔤 Abecedário</button>
+    <button onclick="nav(this,'dialogo')">💬 Diálogo</button>
+    <button onclick="nav(this,'numeracao')">🔢 Numeração</button>
+    <button onclick="nav(this,'verbos')">📝 Verbos</button>
   </div>
-  <button class="btn" onclick="go('trans')">Ver Todas as Transações →</button>
-</div>
-
-<!-- ============ 2. TRANSAÇÕES ============ -->
-<div id="trans" class="page">
-  <div class="tabs"><button class="on">Income</button><button>Expense</button></div>
-  <div class="list" id="transList"></div>
-  <button class="btn" onclick="go('scan')">+ Nova Transação / Scan & Pay</button>
-</div>
-
-<!-- ============ 3. SCAN & PAY ============ -->
-<div id="scan" class="page">
-  <h3 style="text-align:center">Scan and Pay</h3><p style="text-align:center;color:#8a94b5;font-size:13px">Aponta a câmara para o QR Code</p>
-  <div class="qr"><div>▦</div><b>QR CODE</b><p style="font-size:12px">McDonald's • $25.00</p></div>
-  <div class="card"><small>McDonald's Orders</small><div class="row"><h2>$25</h2><span class="badge">USD ▾</span></div><small>Order: McDonald's • Payment ID: 273482938 • Status: <b style="color:#ffb703">Pending</b></small><input placeholder="Notas..."></div>
-  <button class="btn" onclick="go('pin')">Confirm Payment →</button>
-</div>
-
-<!-- ============ 4. PIN / PAGAMENTO ============ -->
-<div id="pin" class="page">
-  <h3 style="text-align:center">Enter Your PIN</h3><p style="text-align:center;color:#8a94b5;font-size:13px">Introduz o PIN para confirmar</p>
-  <div class="pin-dots" id="dots"><i></i><i></i><i></i><i></i></div>
-  <div class="keypad" id="keypad"></div>
-  <button class="btn btn-outline" onclick="limparPin()">Limpar</button>
-</div>
-
-<!-- ============ 5. SUCESSO ============ -->
-<div id="success" class="page">
-  <div class="success"><div class="ok">✓</div><h2>Payment Successful!</h2><p style="color:#8a94b5;margin-top:8px">Obrigado por pagar.<br>McDonald's - $25.00</p>
-  <button class="btn" onclick="go('trans')">Ver Recibo</button><button class="btn btn-outline" onclick="go('stats')">Voltar ao Início</button></div>
-</div>
-
-<!-- ============ 6. CARTÕES ============ -->
-<div id="cards" class="page">
-  <h3>My Card</h3>
-  <div class="card"><div class="row"><small>M-Card</small><b>VISA</b></div><h3>**** **** **** 3749</h3><div class="row"><small>Andrew Ainsley</small><small>Balance: $12,489</small></div></div>
-  <div class="card orange"><div class="row"><small>E-Card</small><b>VISA</b></div><h3>**** **** **** 2626</h3><div class="row"><small>Balance: $225.50</small><span>Top Up</span></div></div>
-  <div class="card purple"><div class="row"><small>X-Card</small><b>VISA</b></div><h3>**** **** **** 2038</h3><div class="row"><small>Novo</small><span>Ativo</span></div></div>
-  <div class="tabs"><button class="on">Details</button><button>Transactions</button></div>
-  <div class="list">
-    <div class="item" onclick="go('limit')">🔒 Change PIN <b>›</b></div>
-    <div class="item" onclick="go('limit')">⚙️ Change Limit <b>›</b></div>
-    <div class="item">🚫 Temporary Block <b>›</b></div>
+  <div class="group"><h3>• CURSOS</h3>
+    <button onclick="nav(this,'basico')">📗 Básico</button>
+    <button onclick="nav(this,'intermediario')">📘 Intermediário</button>
+    <button onclick="nav(this,'medio')">📙 Médio</button>
   </div>
-  <button class="btn" onclick="go('newcard')">+ Create New X-Card</button>
-</div>
-
-<!-- ============ 7. LIMIT / TOP UP / REFUND ============ -->
-<div id="limit" class="page">
-  <h3>Change Limit - M-Card</h3>
-  <div class="card"><small>Limit Per Transaction</small><h2>$500</h2></div>
-  <label>Cash Withdrawal Limit</label><input value="$300">
-  <button class="btn" onclick="alert('Limite atualizado!');go('cards')">Save Changes</button>
-  <button class="btn btn-outline" onclick="go('topup')">Top Up E-Card →</button>
-</div>
-<div id="topup" class="page">
-  <h3>Top Up E-Card</h3><div class="card orange"><h3>**** **** **** 2626</h3><small>Balance $225.50</small></div>
-  <label>Top Up Amount</label><input id="topVal" type="number" placeholder="$ 0.00">
-  <button class="btn" onclick="alert('Top Up de $'+(document.getElementById('topVal').value||'0')+' feito!');go('cards')">Continue</button>
-  <button class="btn btn-outline" onclick="go('refund')">Refund →</button>
-</div>
-<div id="refund" class="page">
-  <h3>Refund</h3><div class="card orange"><h3>**** **** **** 2626</h3></div>
-  <label>Refund Amount</label><input placeholder="$ 0.00">
-  <button class="btn" onclick="alert('Refund enviado!');go('cards')">Continue</button>
-</div>
-<div id="newcard" class="page">
-  <h3>Create New X-Card</h3><div class="card purple"><h3>**** **** **** 2038</h3><small>VISA • Novo Cartão</small></div>
-  <label>X-Card Name</label><input placeholder="Ex: Viagem">
-  <label>Enter Card Deposit</label><input placeholder="$ 0.00">
-  <button class="btn" onclick="alert('X-Card criado!');go('cards')">Continue</button>
-</div>
-
-<!-- ============ 8. PERFIL ============ -->
-<div id="profile" class="page">
-  <div class="profile"><div class="avatar big">A</div><h2 style="margin-top:10px">Andrew Ainsley</h2><p style="color:#8a94b5">andrew_ainsley@email.com</p></div>
-  <div class="list">
-    <div class="item" onclick="go('edit')">👤 Edit Profile <b>›</b></div>
-    <div class="item" onclick="go('notif')">🔔 Notifications <b>›</b></div>
-    <div class="item" onclick="go('security')">🛡️ Security <b>›</b></div>
-    <div class="item" onclick="go('lang')">🌍 Language <b>English (US)</b></div>
-    <div class="item">🌙 Dark Theme <div class="switch on" onclick="this.classList.toggle('on')"></div></div>
-    <div class="item" onclick="go('privacy')">📜 Privacy Policy <b>›</b></div>
-    <div class="item">💬 Help & Support <b>›</b></div>
-    <div class="item">📞 Contact Us <b>›</b></div>
+  <div class="group"><h3>• TELA INICIAL</h3>
+    <button onclick="nav(this,'inicio')">🏠 Início</button>
+    <button onclick="nav(this,'frases')">⭐ Frases do Dia</button>
+    <button onclick="nav(this,'publicacoes')">📢 Publicações</button>
   </div>
-  <button class="btn" style="background:#ff4d6d" onclick="alert('Logout feito!')">Logout</button>
+  <div class="group"><h3>• APRENDER AGORA</h3>
+    <button onclick="nav(this,'pratica')">🎤 Aula Prática - Duolingo</button>
+    <button onclick="nav(this,'simples')">📖 Aula Simples</button>
+  </div>
+  <div class="group"><h3>• AJUDA</h3>
+    <button onclick="nav(this,'comentarios')">💬 Comentários</button>
+    <button onclick="nav(this,'adminChat')">👨‍🏫 Conversa com Admin</button>
+    <button onclick="nav(this,'termos')">📜 Termos</button>
+  </div>
+  <div class="group"><h3>• MEU PERFIL</h3>
+    <button onclick="nav(this,'perfil')">👤 Meu Perfil</button>
+    <button onclick="nav(this,'historico')">🕘 Histórico</button>
+    <button onclick="nav(this,'favoritos')">❤️ Favoritos</button>
+    <!-- ADMIN ESCONDIDO - SÓ APARECE DEPOIS DE 5 TOQUES -->
+    <button id="adminMenuBtn" class="hide" style="background:#ff4d6d;color:#fff;font-weight:bold" onclick="nav(this,'admin')">🔐 Painel do Admin</button>
+  </div>
+</div>
+<div class="main">
+<div class="topbar">
+  <button class="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
+  <b>🌍 NAULANGUE TECH - Montepuez</b>
+  <button onclick="go('login')">LOGIN / CRIAR CONTA</button>
 </div>
 
-<!-- ============ 9. SUB-PÁGINAS PERFIL ============ -->
-<div id="edit" class="page"><h3>Edit Profile</h3><label>Nome</label><input value="Andrew Ainsley"><label>Email</label><input value="andrew_ainsley@email.com"><label>Telefone</label><input value="+1 212 555 0199"><button class="btn" onclick="alert('Perfil atualizado!');go('profile')">Update</button></div>
-<div id="notif" class="page"><h3>Notification</h3><div class="list"><div class="item">General Notification <div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="item">Sound <div class="switch" onclick="this.classList.toggle('on')"></div></div><div class="item">Vibrate <div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="item">App Updates <div class="switch" onclick="this.classList.toggle('on')"></div></div><div class="item">Payment Request <div class="switch on" onclick="this.classList.toggle('on')"></div></div></div><button class="btn" onclick="go('profile')">Voltar</button></div>
-<div id="security" class="page"><h3>Security</h3><div class="list"><div class="item">Remember me <div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="item">Face ID <div class="switch" onclick="this.classList.toggle('on')"></div></div><div class="item">Biometric ID <div class="switch on" onclick="this.classList.toggle('on')"></div></div><div class="item">Google Authenticator <div class="switch" onclick="this.classList.toggle('on')"></div></div></div><button class="btn" onclick="go('edit')">Change Password</button><button class="btn btn-outline" onclick="go('profile')">Voltar</button></div>
-<div id="lang" class="page"><h3>Language</h3><div class="list"><div class="item">English (US) <b>●</b></div><div class="item">English (UK)</div><div class="item">Português</div><div class="item">Mandarin</div><div class="item">Hindi</div><div class="item">Spanish</div><div class="item">French</div><div class="item">Arabic</div></div><button class="btn" onclick="go('profile')">Voltar</button></div>
-<div id="privacy" class="page"><h3>Privacy Policy</h3><div class="list"><div class="item" style="display:block;line-height:1.6"><b>1. Types of Data We Collect</b><br>We collect name, email and transaction data to provide the service.<br><br><b>2. Use of Your Personal Data</b><br>To process payments, show statistics and improve security.<br><br><b>3. Disclosure of Your Personal Data</b><br>We never sell your data. Shared only with payment partners when needed.</div></div><button class="btn" onclick="go('profile')">Voltar</button></div>
-
-<!-- ============ NAV INFERIOR ============ -->
-<div class="nav">
-  <button class="on" onclick="nav(this,'stats')"><span>📊</span>Stats</button>
-  <button onclick="nav(this,'trans')"><span>↔️</span>Trans.</button>
-  <button onclick="nav(this,'scan')"><span>▦</span>Scan</button>
-  <button onclick="nav(this,'cards')"><span>💳</span>Cards</button>
-  <button onclick="nav(this,'profile')"><span>👤</span>Profile</button>
+<!-- INÍCIO - PÚBLICO -->
+<div id="inicio" class="page active">
+  <div class="hero"><h1>Learn English.<br>Build Your Future. 🚀</h1><p>Frases do Dia, Publicações e Publicidade são grátis, sem conta.</p><button class="btn btn-yellow" onclick="go('frases')">⭐ Ver Frases do Dia</button> <button class="btn" onclick="go('login')">Criar Conta Grátis →</button></div>
+  <div class="stat" style="margin-top:14px"><div><b id="statAlunos">1,240+</b><br>Alunos</div><div><b>120+</b><br>Aulas</div><div><b>3</b><br>Níveis</div><div><b>100%</b><br>Grátis p/ começar</div></div>
+  <div class="card"><h3>⭐ Frase do Dia - PÚBLICO</h3><div id="frasesDestaque"><div class="lesson"><b>"Hello, how are you?"</b><br>Olá, como estás? <button class="btn" onclick="speak('Hello, how are you?')">🔊 Ouvir</button></div></div></div>
+  <div class="card"><h3>📢 Publicidade</h3><div id="pubList"></div></div>
+  <div class="card"><h3>📢 Publicações - PÚBLICO</h3><div id="pubList2"></div></div>
 </div>
 
-</div>
+<!-- LOGIN / REGISTO - SEM ESCOLHER CURSO -->
+<div id="login" class="page"><div class="card"><h3>🔐 Criar Conta / Entrar</h3><div class="lesson">
+  <b style="color:#0b3d91">Criar Conta Nova - Sem escolher curso</b><p style="font-size:13px;color:#666">O Admin vai atribuir o teu nível depois.</p>
+  <input id="nome" placeholder="Nome Completo"><input id="email" placeholder="Número / E-mail"><input id="nasc" type="date"><input id="pass" type="password" placeholder="Palavra-passe">
+  <button class="btn btn-yellow btn-big" onclick="criarConta()">Criar Conta e Ver Meu Perfil →</button>
+  <hr style="margin:15px 0"><b>Já tens conta? Entrar</b><input id="loginEmail" placeholder="Número / E-mail"><input id="loginPass" type="password" placeholder="Palavra-passe"><button class="btn btn-big" onclick="entrar()">Entrar →</button><p id="msgLogin"></p>
+</div></div></div>
 
+<div id="bemvindo" class="page"><div class="card"><h3>🎉 Bem-vindo!</h3><div class="lesson"><h2 id="boasVindas">Olá!</h2><p>Conta criada! O teu perfil já está pronto. O Admin vai atribuir o teu curso.</p><button class="btn btn-yellow btn-big" onclick="go('perfil')">Ver Meu Perfil →</button> <button class="btn btn-big" onclick="go('frases')">Ver Frases do Dia (Grátis)</button></div></div></div>
+
+<!-- INICIANTE - PROTEGIDO -->
+<div id="abecedario" class="page"><div class="card"><h3>🔤 Abecedário</h3><div class="lesson" id="conteudoAbecedario"><span class="chip done">Aula 1</span><span class="chip">Aula 2</span><span class="chip">Aula 3</span><h3>A - Apple 🍎, B - Ball ⚽, C - Cat 🐱, D - Dog 🐶</h3><p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p><button class="btn" onclick="speak('A B C D E F G')">🔊 Ouvir</button> <button class="btn" onclick="fav('Abecedário')">❤️ Favorito</button><br><button class="btn btn-yellow btn-big" onclick="concluir('Abecedário','dialogo')">Concluir e ir para Diálogo →</button></div></div></div>
+<div id="dialogo" class="page"><div class="card"><h3>💬 Diálogo</h3><div class="lesson" id="conteudoDialogo"><p><b>Anna:</b> Good morning! What's your name?<br><b>Tu:</b> My name is...</p><button class="btn" onclick="speak('Good morning, what is your name?')">🔊 Ouvir</button><br><button class="btn btn-yellow btn-big" onclick="concluir('Diálogo','numeracao')">Concluir e ir para Numeração →</button></div></div></div>
+<div id="numeracao" class="page"><div class="card"><h3>🔢 Numeração</h3><div class="lesson" id="conteudoNumeracao">1-One, 2-Two, 3-Three, 4-Four, 5-Five, 10-Ten, 20-Twenty, 100-One Hundred<br><button class="btn btn-yellow btn-big" onclick="concluir('Numeração','verbos')">Concluir e ir para Verbos →</button></div></div></div>
+<div id="verbos" class="page"><div class="card"><h3>📝 Verbos</h3><div class="lesson" id="conteudoVerbos">To be: I am, You are, He is<br>To have: I have<br>To go: I go<br><button class="btn btn-yellow btn-big" onclick="concluir('Verbos','pratica')">Concluir e ir para Aula Prática →</button></div></div></div>
+
+<!-- CURSOS - PROTEGIDO -->
+<div id="basico" class="page"><div class="card"><h3>📗 Curso Básico</h3><div class="lesson" id="cursoBasico">Aula 1: Greetings<br>Aula 2: My Family<br><button class="btn btn-yellow btn-big" onclick="go('abecedario')">Começar Aula 1 →</button></div></div></div>
+<div id="intermediario" class="page"><div class="card"><h3>📘 Curso Intermediário</h3><div class="lesson" id="cursoInter">Present Continuous: I am studying.<br>Past Simple: I studied yesterday.<br><button class="btn btn-yellow btn-big" onclick="go('pratica')">Ir para Prática →</button></div></div></div>
+<div id="medio" class="page"><div class="card"><h3>📙 Curso Médio</h3><div class="lesson" id="cursoMedio">Conversation, Interview, Business English<br><button class="btn btn-yellow btn-big" onclick="go('pratica')">Ir para Prática →</button></div></div></div>
+
+<!-- FRASES / PUBLICAÇÕES - PÚBLICO -->
+<div id="frases" class="page"><div class="card"><h3>⭐ Frases do Dia - PÚBLICO</h3><div id="frasesList"><div class="lesson"><b>"I want to learn English"</b><br>Eu quero aprender Inglês <button class="btn" onclick="speak('I want to learn English')">🔊</button></div></div><button class="btn" onclick="go('login')">Criar Conta Grátis →</button></div></div>
+<div id="publicacoes" class="page"><div class="card"><h3>📢 Publicações - PÚBLICO</h3><div id="pubList3"></div></div></div>
+<!-- SALA - DUOLINGO + SIMPLES -->
+<div id="pratica" class="page"><div class="card"><h3>🎤 Aula Prática - Estilo Duolingo</h3><div class="lesson" id="conteudoPratica">
+  <div class="prog"><i id="progBar" style="width:20%"></i></div><p>Progresso: <b id="progTxt">20% • 1/5</b> • ❤️ <span id="vidas">5</span></p>
+  <h3 id="qTitulo">1. Como se diz "Eu sou aluno"?</h3>
+  <div id="qArea"><button class="opt" onclick="check(this,true)">A) I am a student ✅</button><button class="opt" onclick="check(this,false)">B) I is student</button><button class="opt" onclick="check(this,false)">C) I am student is</button></div>
+  <div id="q2" class="hide"><h3>2. Monta a frase: "Eu quero aprender Inglês"</h3><div class="answer" id="answerBox"></div><div class="wordbank" id="wordBank"></div><button class="btn btn-yellow btn-big" onclick="verificarFrase()">Verificar →</button></div>
+  <p id="qMsg"></p><button class="btn btn-green btn-big hide" id="nextBtn" onclick="proxima()">Próxima →</button>
+</div></div></div>
+<div id="simples" class="page"><div class="card"><h3>📖 Aula Simples</h3><div class="lesson" id="conteudoSimples">Aula simples para iniciantes, sem pressão.<br><b>Repete:</b> My name is... I am from Montepuez.<br><button class="btn" onclick="speak('My name is, I am from Montepuez')">🔊 Ouvir</button><br><button class="btn btn-yellow btn-big" onclick="concluir('Sala Simples','perfil')">Terminar e ver Meu Perfil →</button></div></div></div>
+
+<!-- AJUDA -->
+<div id="comentarios" class="page"><div class="card"><h3>💬 Comentários</h3><div class="lesson"><textarea id="coment" placeholder="Escreve o teu comentário..."></textarea><button class="btn btn-yellow btn-big" onclick="enviarComent()">Enviar Comentário</button><div id="listaComent"><p><b>Maria:</b> Amei a aula! ⭐⭐⭐⭐⭐</p></div></div></div></div>
+<div id="adminChat" class="page"><div class="card"><h3>👨‍🏫 Conversa com Admin</h3><div class="lesson"><div id="chatBox" style="background:#f1f5ff;padding:12px;border-radius:10px;min-height:100px"><p><b>Admin:</b> Olá! Como posso ajudar? 👋</p></div><input id="chatMsg" placeholder="Escreve a tua mensagem..."><button class="btn btn-yellow btn-big" onclick="enviarChat()">Enviar para Admin</button></div></div></div>
+<div id="termos" class="page"><div class="card"><h3>📜 Termos</h3><div class="lesson"><b>1.</b> A plataforma é para aprender Inglês.<br><b>2.</b> Respeita outros alunos nos comentários.<br><b>3.</b> O Admin pode remover conteúdo impróprio.</div></div></div>
+
+<!-- MEU PERFIL - APARECE LOGO APÓS CRIAR CONTA -->
+<div id="perfil" class="page"><div class="card"><h3>👤 Meu Perfil</h3><div class="lesson"><div style="font-size:60px">👤</div><h2 id="perfilNome">Visitante</h2><p>Email/Número: <b id="perfilEmail">-</b></p><p>Data Nasc.: <b id="perfilNasc">-</b></p><p>Nível atribuído pelo Admin: <b id="perfilNivel" style="color:#0b3d91">A aguardar atribuição</b></p><p>Progresso: <b id="perfilProg">0%</b></p><div class="prog"><i id="perfilBar" style="width:0%"></i></div><p>Aulas concluídas: <b id="perfilAulas">0</b> • Favoritos: <b id="perfilFav">0</b></p><button class="btn" onclick="go('historico')">Ver Histórico</button> <button class="btn" onclick="go('favoritos')">Ver Favoritos</button> <button class="btn btn-red" onclick="sair()">Sair</button></div></div></div>
+<div id="historico" class="page"><div class="card"><h3>🕘 Histórico</h3><div class="lesson" id="histList"><p>Ainda não concluíste nenhuma aula.</p></div></div></div>
+<div id="favoritos" class="page"><div class="card"><h3>❤️ Favoritos</h3><div class="lesson" id="favList"><p>Sem favoritos ainda.</p></div></div></div>
+
+<!-- PAINEL ADMIN -->
+<div id="admin" class="page"><div class="card"><h3>🔐 Painel do Admin</h3><div class="lesson">
+  <!-- CÓDIGO JÁ COLADO - ADMIN NÃO ESCREVE NADA, SÓ CLICA ENTRAR -->
+  <div id="adminLogin"><p>🔒 Acesso Admin - Código já preenchido automaticamente</p><input id="adminEmail" value="admin@naulangue.com" readonly style="background:#e9ecef"><input id="adminPass" value="NT-ADMIN-2026" readonly style="background:#e9ecef"><p style="font-size:12px;color:#666">Código colado automaticamente. É só clicar Entrar.</p><button class="btn btn-red btn-big" onclick="loginAdmin()">Entrar como Admin →</button></div>
+  <div id="adminPainel" class="hide">
+    <div class="stat"><div><b id="totalAlunos">1</b><br>Alunos</div><div><b>3</b><br>Cursos</div><div><b id="totalMsg">1</b><br>Mensagens</div></div>
+
+    <h3 style="margin-top:18px">➕ 1. Publicar Cursos / Iniciante / Sala</h3>
+    <select id="tipoPub"><option value="basico">Curso - Básico</option><option value="inter">Curso - Intermediário</option><option value="medio">Curso - Médio</option><option value="abecedario">Iniciante - Abecedário</option><option value="dialogo">Iniciante - Diálogo</option><option value="numeracao">Iniciante - Numeração</option><option value="verbos">Iniciante - Verbos</option><option value="pratica">Sala - Aula Prática</option><option value="simples">Sala - Aula Simples</option></select>
+    <input id="tituloPub" placeholder="Título da aula"><textarea id="textoPub" placeholder="Conteúdo da aula..."></textarea><button class="btn btn-yellow btn-big" onclick="publicarCurso()">📚 Publicar Aula / Curso</button>
+
+    <h3 style="margin-top:18px">⭐ 2. Frases - Publicar e Atualizar</h3>
+    <input id="fraseEn" placeholder="Frase em Inglês - Ex: Good morning"><input id="frasePt" placeholder="Tradução - Ex: Bom dia"><button class="btn btn-big" onclick="publicarFrase()">⭐ Publicar Frase do Dia</button>
+    <button class="btn btn-ghost" onclick="atualizarFrase()">🔄 Atualizar Última Frase</button>
+
+    <h3 style="margin-top:18px">📢 3. Publicações - Criar / Editar / Apagar</h3>
+    <input id="pubTitulo" placeholder="Título da publicação"><textarea id="pubTexto" placeholder="Texto da publicação..."></textarea>
+    <button class="btn btn-green btn-big" onclick="criarPub()">📢 Criar Publicação</button>
+    <div id="listaPubsAdmin" style="margin-top:10px"></div>
+
+    <h3 style="margin-top:18px">📣 4. Publicidade - Imagens, PDFs e Links</h3>
+    <div class="ad-box"><input id="adTitulo" placeholder="Título da publicidade"><input id="adLink" placeholder="Link da Imagem ou PDF - Ex: https://.../cartaz.jpg"><input id="adUrl" placeholder="Link para clicar - Ex: https://wa.me/258..."><button class="btn btn-yellow btn-big" onclick="criarAnuncio()">📣 Adicionar Publicidade</button><div id="listaAds"></div></div>
+
+    <h3 style="margin-top:18px">👥 5. Atribuir Nível ao Aluno</h3>
+    <div id="listaAlunosAdmin"><p>Nenhum aluno ainda. Cria uma conta de teste para ver aqui.</p></div>
+
+    <h3 style="margin-top:18px">💬 6. Mensagens dos Estudantes</h3>
+    <div id="listaMsgAdmin"><p><b>Maria:</b> Professor, quando começa a turma nova?</p></div>
+
+    <button class="btn btn-red btn-big" onclick="sairAdmin()">Sair do Painel</button>
+    <button class="btn btn-ghost btn-big" onclick="esconderAdmin()">🔒 Esconder Painel Admin</button>
+  </div>
+</div></div></div>
+<p style="text-align:center;color:#8ab4ff;font-size:12px;margin:20px 0">© 2026 NAULANGUE TECH - Learn English. Build Your Future. | Montepuez - Moçambique</p>
+</div>
 <script>
-let trans=[
-  {n:'Darren Kuhlman',t:'Today • 09:45',v:'-$120',c:'',a:'D'},
-  {n:'Airbnb Salary',t:'Today • 08:00',v:'+$2,400',c:'green',a:'A'},
-  {n:'Netflix Subscription',t:'Yesterday',v:'-$21',c:'red',a:'N'},
-  {n:'Willard Purnell',t:'Yesterday',v:'-$45',c:'yellow',a:'W'},
-  {n:"McDonald's Order",t:'Yesterday',v:'-$25',c:'red',a:'M'},
-  {n:'Santiquo Ordones',t:'2 days ago',v:'-$310',c:'purple',a:'S'},
-  {n:'Coca Cola Orders',t:'2 days ago',v:'-$18',c:'red',a:'C'},
-  {n:'Hannah Barnes',t:'3 days ago',v:'+$150',c:'green',a:'H'},
-];
-document.getElementById('transList').innerHTML=trans.map(x=>`<div class="item" onclick="go('scan')"><div class="avatar ${x.c}">${x.a}</div><div><b style="margin:0">${x.n}</b><br><small>${x.t}</small></div><b>${x.v}</b></div>`).join('');
+// ===== DADOS =====
+let logado=false, nome='Visitante', emailUser='-', nascUser='-', nivel='A aguardar atribuição', progresso=0, hist=[], favs=[], pubs=[], toquesLogo=0, vidas=5;
+let protegidas=['abecedario','dialogo','numeracao','verbos','basico','intermediario','medio','pratica','simples','perfil','historico','favoritos'];
+// DADOS INICIAIS PÚBLICOS
+let pubsIniciais=[{t:'🔥 Inscrições Abertas!',x:'Curso Básico em Montepuez - Vagas limitadas.'},{t:'📚 Turma Nova',x:'Sábado 08h em Montepuez - Traz caderno!'}];
+pubs=pubsIniciais;
+function renderPubs(){
+  let html=pubs.map((p,i)=>'<div class="lesson"><b>'+p.t+'</b><br>'+p.x+'<br><button class="btn" onclick="go(\'login\')">Quero Estudar →</button></div>').join('');
+  document.getElementById('pubList').innerHTML=html; document.getElementById('pubList2').innerHTML=html; document.getElementById('pubList3').innerHTML=html;
+  document.getElementById('listaPubsAdmin').innerHTML=pubs.map((p,i)=>'<div style="background:#f1f5ff;padding:10px;border-radius:10px;margin-top:8px"><b>'+p.t+'</b><br>'+p.x+'<br><button class="btn" onclick="editarPub('+i+')">✏️ Editar</button> <button class="btn btn-red" onclick="apagarPub('+i+')">🗑️ Apagar</button></div>').join('') || '<p>Sem publicações.</p>';
+}
+renderPubs();
+
+// ===== 5 TOQUES NO LOGO = ADMIN =====
+function tocarLogo(){
+  toquesLogo++;
+  document.getElementById('logoHint').innerText='Toques: '+toquesLogo+'/5';
+  if(toquesLogo>=5){
+    document.getElementById('adminMenuBtn').classList.remove('hide');
+    alert('🔐 Painel do Admin desbloqueado! Vai em MEU PERFIL > Painel do Admin. Código já está colado, é só clicar Entrar.');
+    toquesLogo=0; document.getElementById('logoHint').innerText='Admin desbloqueado ✅';
+  }
+  setTimeout(()=>{if(toquesLogo<5) document.getElementById('logoHint').innerText='Toque 5x para Admin';},2000);
+}
+function esconderAdmin(){ document.getElementById('adminMenuBtn').classList.add('hide'); alert('Painel escondido de novo.'); go('inicio'); }
+
+// ===== NAVEGAÇÃO =====
 function go(id){
+  if(protegidas.includes(id) && !logado){ alert('🔐 Faz login primeiro para aceder às aulas! Frases e Publicações são grátis.'); id='login'; }
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  document.getElementById('title').innerText = id==='stats'?'Statistics':id==='trans'?'All Transaction':id==='scan'?'Scan and Pay':id==='pin'?'Confirm Payment':id==='cards'?'My Card':id==='profile'?'Profile':id==='success'?'Payment':'M-Card';
-  window.scrollTo(0,0);
+  document.getElementById('sidebar').classList.remove('open'); window.scrollTo(0,0);
 }
-function nav(btn,id){ document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); go(id); }
-function tab(btn,id){ document.querySelectorAll('#stats .tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); document.getElementById('grafBar').style.display=id==='grafBar'?'block':'none'; document.getElementById('grafLine').style.display=id==='grafLine'?'block':'none'; }
-// TECLADO PIN
-let pin='';
-let kp=document.getElementById('keypad');
-for(let i=1;i<=9;i++){ let b=document.createElement('button'); b.innerText=i; b.onclick=()=>addPin(i); kp.appendChild(b); }
-let b0=document.createElement('button'); b0.innerText='0'; b0.onclick=()=>addPin(0); kp.appendChild(b0);
-let bk=document.createElement('button'); bk.innerText='⌫'; bk.onclick=()=>{pin=pin.slice(0,-1);upd()}; kp.appendChild(bk);
-function addPin(n){ if(pin.length<4){pin+=n;upd(); if(pin.length===4) setTimeout(()=>{pin='';upd();go('success')},300);} }
-function upd(){ document.querySelectorAll('#dots i').forEach((d,i)=>d.className=i<pin.length?'on':''); }
-function limparPin(){pin='';upd()}
+function nav(btn,id){ document.querySelectorAll('.group button').forEach(b=>b.classList.remove('on')); if(btn)btn.classList.add('on'); go(id); }
+
+// ===== CONTA - SEM ESCOLHER CURSO =====
+function criarConta(){
+  let n=document.getElementById('nome').value.trim();
+  if(!n){alert('Escreve o teu nome!');return}
+  nome=n; emailUser=document.getElementById('email').value||'-'; nascUser=document.getElementById('nasc').value||'-';
+  logado=true; progresso=5; atualizarUser();
+  document.getElementById('boasVindas').innerText='Olá, '+n+'! 🎉';
+  // Mostra aluno no painel admin
+  document.getElementById('listaAlunosAdmin').innerHTML='<div style="background:#f1f5ff;padding:10px;border-radius:10px"><b>'+n+'</b> - '+emailUser+'<br>Nível: <span id="nivelAluno">'+nivel+'</span><br><button class="btn" onclick="atribuirNivel(\'Básico\')">Básico</button> <button class="btn" onclick="atribuirNivel(\'Intermediário\')">Intermediário</button> <button class="btn" onclick="atribuirNivel(\'Médio\')">Médio</button></div>';
+  go('bemvindo');
+}
+function entrar(){
+  let e=document.getElementById('loginEmail').value;
+  if(!e){alert('Escreve o teu email/número');return}
+  nome=e.split('@')[0]; emailUser=e; logado=true; atualizarUser(); go('perfil'); alert('Bem-vindo de volta, '+nome+'! Vê o teu perfil.');
+}
+function atualizarUser(){
+  document.getElementById('userBox').innerHTML='👤 <b>'+nome+'</b><br><small>'+nivel+' • '+progresso+'%</small>';
+  document.getElementById('perfilNome').innerText=nome; document.getElementById('perfilEmail').innerText=emailUser; document.getElementById('perfilNasc').innerText=nascUser;
+  document.getElementById('perfilNivel').innerText=nivel; document.getElementById('perfilProg').innerText=progresso+'%'; document.getElementById('perfilBar').style.width=progresso+'%';
+  document.getElementById('perfilAulas').innerText=hist.length; document.getElementById('perfilFav').innerText=favs.length;
+}
+function atribuirNivel(n){ nivel=n; atualizarUser(); let el=document.getElementById('nivelAluno'); if(el)el.innerText=n; alert('Nível '+n+' atribuído a '+nome); }
+function concluir(aula,prox){ hist.push(aula); progresso=Math.min(100,progresso+15); atualizarUser(); document.getElementById('histList').innerHTML=hist.map(h=>'<p>✅ '+h+' - Concluída</p>').join(''); alert('✅ '+aula+' concluída! +15%'); go(prox); }
+function fav(a){ if(!favs.includes(a))favs.push(a); document.getElementById('favList').innerHTML=favs.map(f=>'<p>❤️ '+f+'</p>').join(''); atualizarUser(); alert('Adicionado aos favoritos!'); }
+function sair(){ logado=false; nome='Visitante'; nivel='A aguardar atribuição'; progresso=0; hist=[]; favs=[]; atualizarUser(); go('inicio'); }
+function speak(t){ try{let u=new SpeechSynthesisUtterance(t); u.lang='en-US'; speechSynthesis.speak(u);}catch(e){alert(t)} }
+function enviarComent(){ let v=document.getElementById('coment').value; if(!v)return; document.getElementById('listaComent').innerHTML+='<p><b>'+nome+':</b> '+v+'</p>'; document.getElementById('coment').value=''; alert('Comentário enviado!'); }
+function enviarChat(){ let v=document.getElementById('chatMsg').value; if(!v)return; document.getElementById('chatBox').innerHTML+='<p><b>Tu:</b> '+v+'</p><p><b>Admin:</b> Recebido! Vou responder em breve. 👍</p>'; document.getElementById('listaMsgAdmin').innerHTML+='<p><b>'+nome+':</b> '+v+'</p>'; document.getElementById('chatMsg').value=''; }
+
+// ===== DUOLINGO =====
+function check(btn,ok){ document.querySelectorAll('.opt').forEach(o=>o.disabled=true); if(ok){btn.classList.add('correct'); document.getElementById('qMsg').innerHTML='✅ Correto! +10 XP'; document.getElementById('nextBtn').classList.remove('hide');} else {btn.classList.add('wrong'); vidas--; document.getElementById('vidas').innerText=vidas; document.getElementById('qMsg').innerHTML='❌ Errado! Tenta de novo.'; setTimeout(()=>{document.querySelectorAll('.opt').forEach(o=>o.disabled=false);},800);} }
+function proxima(){ document.getElementById('qTitulo').innerText='2. Monta a frase: "Eu quero aprender Inglês"'; document.getElementById('qArea').classList.add('hide'); document.getElementById('q2').classList.remove('hide'); document.getElementById('nextBtn').classList.add('hide'); document.getElementById('progBar').style.width='60%'; document.getElementById('progTxt').innerText='60% • 2/5'; montarPalavras(); }
+function montarPalavras(){ let palavras=['I','want','to','learn','English','am','student']; document.getElementById('wordBank').innerHTML=palavras.map(w=>'<button onclick="addPalavra(this,\''+w+'\')">'+w+'</button>').join(''); document.getElementById('answerBox').innerHTML=''; }
+function addPalavra(btn,w){ btn.style.display='none'; document.getElementById('answerBox').innerHTML+='<span onclick="this.remove()">'+w+'</span>'; }
+function verificarFrase(){ let txt=[...document.querySelectorAll('#answerBox span')].map(s=>s.innerText).join(' '); if(txt==='I want to learn English'){ alert('🎉 Perfeito! +20 XP'); document.getElementById('progBar').style.width='100%'; document.getElementById('progTxt').innerText='100% • Concluído!'; concluir('Aula Prática - Duolingo','simples'); } else alert('Ainda não está certo. Ordem: I want to learn English'); }
+
+// ===== ADMIN - CÓDIGO JÁ COLADO =====
+const ADMIN_EMAIL='admin@naulangue.com'; const ADMIN_CODE='NT-ADMIN-2026';
+function loginAdmin(){
+  // Não precisa escrever - os campos já vêm preenchidos com o código colado
+  if(document.getElementById('adminEmail').value===ADMIN_EMAIL && document.getElementById('adminPass').value===ADMIN_CODE){
+    document.getElementById('adminLogin').classList.add('hide'); document.getElementById('adminPainel').classList.remove('hide'); alert('Bem-vindo Admin!');
+  } else alert('Código errado!');
+}
+function sairAdmin(){ document.getElementById('adminLogin').classList.remove('hide'); document.getElementById('adminPainel').classList.add('hide'); }
+function publicarCurso(){
+  let tipo=document.getElementById('tipoPub').value, titulo=document.getElementById('tituloPub').value||'Nova Aula', texto=document.getElementById('textoPub').value||'Conteúdo novo';
+  let html='<div class="lesson"><b>'+titulo+'</b><br>'+texto+'</div>';
+  if(tipo==='basico') document.getElementById('cursoBasico').innerHTML+=html;
+  else if(tipo==='inter') document.getElementById('cursoInter').innerHTML+=html;
+  else if(tipo==='medio') document.getElementById('cursoMedio').innerHTML+=html;
+  else if(tipo==='abecedario') document.getElementById('conteudoAbecedario').innerHTML+=html;
+  else if(tipo==='dialogo') document.getElementById('conteudoDialogo').innerHTML+=html;
+  else if(tipo==='numeracao') document.getElementById('conteudoNumeracao').innerHTML+=html;
+  else if(tipo==='verbos') document.getElementById('conteudoVerbos').innerHTML+=html;
+  else if(tipo==='pratica') document.getElementById('conteudoPratica').innerHTML+=html;
+  else if(tipo==='simples') document.getElementById('conteudoSimples').innerHTML+=html;
+  document.getElementById('tituloPub').value=''; document.getElementById('textoPub').value=''; alert('✅ Aula publicada!'); go('inicio');
+}
+function publicarFrase(){ let en=document.getElementById('fraseEn').value, pt=document.getElementById('frasePt').value; if(!en||!pt){alert('Preenche as duas frases');return} let h='<div class="lesson"><b>"'+en+'"</b><br>'+pt+' <button class="btn" onclick="speak(\''+en+'\')">🔊</button></div>'; document.getElementById('frasesList').innerHTML+=h; document.getElementById('frasesDestaque').innerHTML=h; document.getElementById('fraseEn').value=''; document.getElementById('frasePt').value=''; alert('✅ Frase publicada!'); }
+function atualizarFrase(){ let en=prompt('Nova frase em Inglês:','Good morning'); let pt=prompt('Tradução:','Bom dia'); if(en&&pt){ let h='<div class="lesson"><b>"'+en+'"</b><br>'+pt+'</div>'; document.getElementById('frasesDestaque').innerHTML=h; alert('✅ Frase atualizada!'); } }
+function criarPub(){ let t=document.getElementById('pubTitulo').value||'Nova Publicação', x=document.getElementById('pubTexto').value||'...'; pubs.push({t:t,x:x}); renderPubs(); document.getElementById('pubTitulo').value=''; document.getElementById('pubTexto').value=''; alert('✅ Publicação criada!'); }
+function editarPub(i){ let nt=prompt('Editar título:',pubs[i].t); let nx=prompt('Editar texto:',pubs[i].x); if(nt!==null){pubs[i].t=nt; pubs[i].x=nx; renderPubs(); alert('✅ Publicação editada!');} }
+function apagarPub(i){ if(confirm('Apagar esta publicação?')){ pubs.splice(i,1); renderPubs(); alert('🗑️ Publicação apagada!'); } }
+function criarAnuncio(){ let t=document.getElementById('adTitulo').value||'Publicidade', link=document.getElementById('adLink').value, url=document.getElementById('adUrl').value||'#'; if(!link){alert('Cola o link da imagem ou PDF');return} let isPdf=link.toLowerCase().includes('.pdf'); let html='<div class="lesson"><b>'+t+'</b><br>'+(isPdf?'<a href="'+link+'" target="_blank">📄 Abrir PDF</a>':'<img src="'+link+'" style="max-width:100%;border-radius:10px">')+'<br><a href="'+url+'" target="_blank"><button class="btn btn-yellow">Ver Mais →</button></a> <button class="btn btn-red" onclick="this.parentElement.remove()">🗑️ Apagar Anúncio</button></div>'; document.getElementById('listaAds').innerHTML+=html; document.getElementById('pubList').innerHTML+=html; alert('✅ Publicidade adicionada!'); }
 </script>
 </body>
 </html>
