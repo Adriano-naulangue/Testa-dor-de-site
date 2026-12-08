@@ -8,7 +8,10 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#060d1f;color:#fff;display:flex;min-height:100vh}
 button{cursor:pointer}
-.sidebar{width:290px;background:#071a4a;padding:16px;position:fixed;height:100vh;overflow-y:auto;z-index:20;border-right:2px solid #ffb703}
+/* FUNDO COM A IMAGEM */
+body{background:#060d1f url('https://i.postimg.cc/WpFLMdCJ/file-000000000b88821191be7f7a49497912.png') no-repeat center center fixed;background-size:cover}
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,13,31,0.88);z-index:-1}
+.sidebar{width:290px;background:rgba(7,26,74,0.95);padding:16px;position:fixed;height:100vh;overflow-y:auto;z-index:20;border-right:2px solid #ffb703}
 .logo{text-align:center;background:#fff;border-radius:16px;padding:10px;cursor:pointer;user-select:none}
 .logo img{width:100%;border-radius:12px}
 .logo p{color:#071a4a;font-weight:bold;font-size:12px;margin-top:4px}
@@ -40,18 +43,19 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
 .wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.wordbank button{background:#1a6cff;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold}
 .answer{min-height:48px;background:#fff3cd;border:2px dashed #ffb703;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px}.answer span{background:#071a4a;color:#fff;padding:6px 12px;border-radius:16px}
 .prog{height:12px;background:#223a6e;border-radius:20px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;background:#ffb703}
-.ad-box{border:2px dashed #ffb703;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
 @media(max-width:850px){.sidebar{left:-300px;transition:.3s}.sidebar.open{left:0}.main{margin-left:0}.topbar .menuBtn{display:block}.hero h1{font-size:22px}}
 </style>
 </head>
 <body>
 <div class="sidebar" id="sidebar">
-  <!-- LOGO NO TOPO - 5 TOQUES = ADMIN -->
+  <!-- LOGO - 5 TOQUES = ADMIN NO INÍCIO -->
   <div class="logo" id="logoBtn" onclick="tocarLogo()">
     <img src="https://i.postimg.cc/WpFLMdCJ/file-000000000b88821191be7f7a49497912.png" alt="NAULANGUE TECH">
     <p>Learn English. Build Your Future.</p>
     <small id="logoHint">Toque 5x para Admin</small>
   </div>
+  <!-- ADMIN APARECE LOGO NO INÍCIO - NÃO NO MEU PERFIL -->
+  <button id="adminTopBtn" class="hide" style="width:100%;background:#ff4d6d;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:bold;margin-top:12px;font-size:15px" onclick="nav(this,'admin')">🔐 PAINEL DO ADMIN</button>
   <div class="userbox" id="userBox">👤 <b>Visitante</b><br><small>Faça login para estudar</small></div>
   <div class="group"><h3>• INICIANTE</h3>
     <button onclick="nav(this,'abecedario')">🔤 Abecedário</button>
@@ -78,20 +82,23 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
     <button onclick="nav(this,'adminChat')">👨‍🏫 Conversa com Admin</button>
     <button onclick="nav(this,'termos')">📜 Termos</button>
   </div>
-  <div class="group"><h3>• MEU PERFIL</h3>
+  <!-- MEU PERFIL - ESCONDIDO ATÉ CRIAR CONTA -->
+  <div class="group hide" id="grupoPerfil"><h3>• MEU PERFIL</h3>
     <button onclick="nav(this,'perfil')">👤 Meu Perfil</button>
     <button onclick="nav(this,'historico')">🕘 Histórico</button>
     <button onclick="nav(this,'favoritos')">❤️ Favoritos</button>
-    <button id="adminMenuBtn" class="hide" style="background:#ff4d6d;color:#fff;font-weight:bold" onclick="nav(this,'admin')">🔐 Painel do Admin</button>
   </div>
 </div>
+
 <div class="main">
 <div class="topbar">
   <button class="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
-  <b>🌍 NAULANGUE TECH - Montepuez</b>
-  <button onclick="go('login')">LOGIN / CRIAR CONTA</button>
+  <b> NAULANGUE TECH - Montepuez</b>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button id="adminTopBtn2" class="hide" style="background:#ff4d6d;color:#fff" onclick="go('admin')">🔐 ADMIN</button>
+    <button onclick="go('login')">LOGIN / CRIAR CONTA</button>
+  </div>
 </div>
-
 <!-- INÍCIO - PÚBLICO -->
 <div id="inicio" class="page active">
   <div class="hero"><h1>Learn English.<br>Build Your Future. 🚀</h1><p>Frases do Dia, Publicações e Publicidade são grátis, sem conta.</p><button class="btn btn-yellow" onclick="go('frases')">⭐ Ver Frases do Dia</button> <button class="btn" onclick="go('login')">Criar Conta Grátis →</button></div>
@@ -109,7 +116,6 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
   <hr style="margin:15px 0"><b>Já tens conta? Entrar</b><input id="loginEmail" placeholder="Número / E-mail"><input id="loginPass" type="password" placeholder="Palavra-passe"><button class="btn btn-big" onclick="entrar()">Entrar →</button>
 </div></div></div>
 <div id="bemvindo" class="page"><div class="card"><h3>🎉 Bem-vindo!</h3><div class="lesson"><h2 id="boasVindas">Olá!</h2><p>Conta criada! O teu perfil já está pronto. O Admin vai atribuir o teu curso.</p><button class="btn btn-yellow btn-big" onclick="go('perfil')">Ver Meu Perfil →</button> <button class="btn btn-big" onclick="go('frases')">Ver Frases do Dia (Grátis)</button></div></div></div>
-
 <!-- INICIANTE - PROTEGIDO -->
 <div id="abecedario" class="page"><div class="card"><h3>🔤 Abecedário</h3><div class="lesson" id="conteudoAbecedario"><span class="chip done">Aula 1</span><span class="chip">Aula 2</span><span class="chip">Aula 3</span><h3>A - Apple 🍎, B - Ball ⚽, C - Cat 🐱, D - Dog 🐶</h3><p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p><button class="btn" onclick="speak('A B C D E F G')">🔊 Ouvir</button> <button class="btn" onclick="fav('Abecedário')">❤️ Favorito</button><br><button class="btn btn-yellow btn-big" onclick="concluir('Abecedário','dialogo')">Concluir e ir para Diálogo →</button></div></div></div>
 <div id="dialogo" class="page"><div class="card"><h3>💬 Diálogo</h3><div class="lesson" id="conteudoDialogo"><p><b>Anna:</b> Good morning! What's your name?<br><b>Tu:</b> My name is...</p><button class="btn" onclick="speak('Good morning, what is your name?')">🔊 Ouvir</button><br><button class="btn btn-yellow btn-big" onclick="concluir('Diálogo','numeracao')">Concluir e ir para Numeração →</button></div></div></div>
@@ -139,7 +145,7 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
 <div id="adminChat" class="page"><div class="card"><h3>👨‍🏫 Conversa com Admin</h3><div class="lesson"><div id="chatBox" style="background:#f1f5ff;padding:12px;border-radius:10px;min-height:100px"><p><b>Admin:</b> Olá! Como posso ajudar? 👋</p></div><input id="chatMsg" placeholder="Escreve a tua mensagem..."><button class="btn btn-yellow btn-big" onclick="enviarChat()">Enviar para Admin</button></div></div></div>
 <div id="termos" class="page"><div class="card"><h3>📜 Termos</h3><div class="lesson"><b>1.</b> A plataforma é para aprender Inglês.<br><b>2.</b> Respeita outros alunos nos comentários.<br><b>3.</b> O Admin pode remover conteúdo impróprio.</div></div></div>
 
-<!-- MEU PERFIL -->
+<!-- MEU PERFIL - SÓ APARECE NO MENU DEPOIS DE CRIAR CONTA -->
 <div id="perfil" class="page"><div class="card"><h3>👤 Meu Perfil</h3><div class="lesson"><div style="font-size:60px">👤</div><h2 id="perfilNome">Visitante</h2><p>Email/Número: <b id="perfilEmail">-</b></p><p>Data Nasc.: <b id="perfilNasc">-</b></p><p>Nível atribuído pelo Admin: <b id="perfilNivel" style="color:#0b3d91">A aguardar atribuição</b></p><p>Progresso: <b id="perfilProg">0%</b></p><div class="prog"><i id="perfilBar" style="width:0%"></i></div><p>Aulas concluídas: <b id="perfilAulas">0</b> • Favoritos: <b id="perfilFav">0</b></p><button class="btn" onclick="go('historico')">Ver Histórico</button> <button class="btn" onclick="go('favoritos')">Ver Favoritos</button> <button class="btn btn-red" onclick="sair()">Sair</button></div></div></div>
 <div id="historico" class="page"><div class="card"><h3>🕘 Histórico</h3><div class="lesson" id="histList"><p>Ainda não concluíste nenhuma aula.</p></div></div></div>
 <div id="favoritos" class="page"><div class="card"><h3>❤️ Favoritos</h3><div class="lesson" id="favList"><p>Sem favoritos ainda.</p></div></div></div>
@@ -148,7 +154,6 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
   <div id="adminLogin"><p>🔒 Acesso Admin - Código já preenchido</p><input id="adminEmail" value="admin@naulangue.com" readonly style="background:#e9ecef"><input id="adminPass" value="NT-ADMIN-2026" readonly style="background:#e9ecef"><p style="font-size:12px;color:#666">Código colado automaticamente. É só clicar Entrar.</p><button class="btn btn-red btn-big" onclick="loginAdmin()">Entrar como Admin →</button></div>
   <div id="adminPainel" class="hide">
     <div class="stat"><div><b id="totalAlunos">1</b><br>Alunos</div><div><b>3</b><br>Cursos</div><div><b id="totalMsg">1</b><br>Mensagens</div></div>
-
     <h3 style="margin-top:18px">📍 1. Onde queres publicar?</h3>
     <label><b>Grupo:</b></label>
     <select id="grupoPub" onchange="mudarGrupo()">
@@ -157,11 +162,9 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
       <option value="tela">TELA INICIAL</option>
       <option value="aprender">APRENDER AGORA</option>
     </select>
-    <label><b>Escolher opção para publicar:</b></label>
-    <select id="opcaoPub"></select>
+    <label><b>Escolher opção para publicar:</b></label><select id="opcaoPub"></select>
     <label>Título:</label><input id="tituloPub" placeholder="Ex: Aula 1 - Greetings">
     <label>Texto / Conteúdo:</label><textarea id="textoPub" placeholder="Escreve o conteúdo..."></textarea>
-
     <h3 style="margin-top:16px">📸 Foto / PDF - Link ou Galeria</h3>
     <p style="font-size:13px;color:#666">Escolhe uma forma: colar link OU carregar da galeria</p>
     <label>Opção A - Por Link:</label><input id="linkFicheiro" placeholder="Cola link da imagem ou PDF - https://...">
@@ -169,21 +172,13 @@ input,textarea,select{width:100%;padding:13px;border-radius:12px;border:1px soli
     <div id="previewFicheiro" style="margin-top:10px"></div>
     <label>Link para clicar (opcional - ex: WhatsApp):</label><input id="linkClique" placeholder="https://wa.me/258...">
     <button class="btn btn-yellow btn-big" onclick="publicarAdmin()">📢 PUBLICAR AGORA</button>
-
-    <h3 style="margin-top:22px">📢 Publicações - Editar / Apagar</h3>
-    <div id="listaPubsAdmin"></div>
-
+    <h3 style="margin-top:22px">📢 Publicações - Editar / Apagar</h3><div id="listaPubsAdmin"></div>
     <h3 style="margin-top:18px">⭐ Frases do Dia - Publicar / Atualizar</h3>
     <input id="fraseEn" placeholder="Frase em Inglês"><input id="frasePt" placeholder="Tradução">
     <button class="btn btn-big" onclick="publicarFrase()">⭐ Publicar Frase</button>
     <button class="btn btn-ghost" onclick="atualizarFrase()">🔄 Atualizar Última Frase</button>
-
-    <h3 style="margin-top:18px">👥 Atribuir Nível ao Aluno</h3>
-    <div id="listaAlunosAdmin"><p>Nenhum aluno ainda.</p></div>
-
-    <h3 style="margin-top:18px">💬 Mensagens dos Estudantes</h3>
-    <div id="listaMsgAdmin"><p><b>Maria:</b> Professor, quando começa a turma nova?</p></div>
-
+    <h3 style="margin-top:18px">👥 Atribuir Nível ao Aluno</h3><div id="listaAlunosAdmin"><p>Nenhum aluno ainda.</p></div>
+    <h3 style="margin-top:18px">💬 Mensagens dos Estudantes</h3><div id="listaMsgAdmin"><p><b>Maria:</b> Professor, quando começa a turma nova?</p></div>
     <button class="btn btn-red btn-big" onclick="sairAdmin()">Sair do Painel</button>
     <button class="btn btn-ghost btn-big" onclick="esconderAdmin()">🔒 Esconder Painel</button>
   </div>
@@ -200,17 +195,20 @@ function renderPubs(){
   document.getElementById('listaPubsAdmin').innerHTML=pubs.map((p,i)=>'<div style="background:#f1f5ff;padding:10px;border-radius:10px;margin-top:8px"><b>'+p.t+'</b><br>'+p.x+'<br><button class="btn" onclick="editarPub('+i+')">✏️ Editar</button> <button class="btn btn-red" onclick="apagarPub('+i+')">🗑️ Apagar</button></div>').join('')||'<p>Sem publicações.</p>';
 }
 renderPubs();
-function tocarLogo(){ toquesLogo++; document.getElementById('logoHint').innerText='Toques: '+toquesLogo+'/5'; if(toquesLogo>=5){ document.getElementById('adminMenuBtn').classList.remove('hide'); alert('🔐 Painel do Admin desbloqueado! Vai em MEU PERFIL > Painel do Admin. Código já está colado, é só clicar Entrar.'); toquesLogo=0; document.getElementById('logoHint').innerText='Admin desbloqueado ✅'; } }
-function esconderAdmin(){ document.getElementById('adminMenuBtn').classList.add('hide'); alert('Painel escondido de novo.'); go('inicio'); }
+// 5 TOQUES = ADMIN LOGO NO INÍCIO
+function tocarLogo(){ toquesLogo++; document.getElementById('logoHint').innerText='Toques: '+toquesLogo+'/5'; if(toquesLogo>=5){ document.getElementById('adminTopBtn').classList.remove('hide'); document.getElementById('adminTopBtn2').classList.remove('hide'); document.getElementById('logoHint').innerText='Admin desbloqueado ✅'; alert('🔐 Painel do Admin desbloqueado! Apareceu logo no início, no topo.'); toquesLogo=0; } }
+function esconderAdmin(){ document.getElementById('adminTopBtn').classList.add('hide'); document.getElementById('adminTopBtn2').classList.add('hide'); alert('Painel escondido de novo.'); go('inicio'); }
+function mostrarPerfil(){ document.getElementById('grupoPerfil').classList.remove('hide'); }
+function esconderPerfil(){ document.getElementById('grupoPerfil').classList.add('hide'); }
 function go(id){ if(protegidas.includes(id)&&!logado){ alert('🔐 Faz login primeiro! Frases e Publicações são grátis.'); id='login'; } document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(id).classList.add('active'); document.getElementById('sidebar').classList.remove('open'); window.scrollTo(0,0); }
 function nav(btn,id){ document.querySelectorAll('.group button').forEach(b=>b.classList.remove('on')); if(btn)btn.classList.add('on'); go(id); }
-function criarConta(){ let n=document.getElementById('nome').value.trim(); if(!n){alert('Escreve o teu nome!');return} nome=n; emailUser=document.getElementById('email').value||'-'; nascUser=document.getElementById('nasc').value||'-'; logado=true; progresso=5; atualizarUser(); document.getElementById('boasVindas').innerText='Olá, '+n+'! 🎉'; document.getElementById('listaAlunosAdmin').innerHTML='<div style="background:#f1f5ff;padding:10px;border-radius:10px"><b>'+n+'</b> - '+emailUser+'<br>Nível: <span id="nivelAluno">'+nivel+'</span><br><button class="btn" onclick="atribuirNivel(\'Básico\')">Básico</button> <button class="btn" onclick="atribuirNivel(\'Intermediário\')">Intermediário</button> <button class="btn" onclick="atribuirNivel(\'Médio\')">Médio</button></div>'; go('bemvindo'); }
-function entrar(){ let e=document.getElementById('loginEmail').value; if(!e){alert('Escreve o teu email/número');return} nome=e.split('@')[0]; emailUser=e; logado=true; atualizarUser(); go('perfil'); alert('Bem-vindo de volta, '+nome+'!'); }
+function criarConta(){ let n=document.getElementById('nome').value.trim(); if(!n){alert('Escreve o teu nome!');return} nome=n; emailUser=document.getElementById('email').value||'-'; nascUser=document.getElementById('nasc').value||'-'; logado=true; progresso=5; atualizarUser(); mostrarPerfil(); document.getElementById('boasVindas').innerText='Olá, '+n+'! 🎉'; document.getElementById('listaAlunosAdmin').innerHTML='<div style="background:#f1f5ff;padding:10px;border-radius:10px"><b>'+n+'</b> - '+emailUser+'<br>Nível: <span id="nivelAluno">'+nivel+'</span><br><button class="btn" onclick="atribuirNivel(\'Básico\')">Básico</button> <button class="btn" onclick="atribuirNivel(\'Intermediário\')">Intermediário</button> <button class="btn" onclick="atribuirNivel(\'Médio\')">Médio</button></div>'; go('bemvindo'); }
+function entrar(){ let e=document.getElementById('loginEmail').value; if(!e){alert('Escreve o teu email/número');return} nome=e.split('@')[0]; emailUser=e; logado=true; atualizarUser(); mostrarPerfil(); go('perfil'); alert('Bem-vindo de volta, '+nome+'!'); }
 function atualizarUser(){ document.getElementById('userBox').innerHTML='👤 <b>'+nome+'</b><br><small>'+nivel+' • '+progresso+'%</small>'; document.getElementById('perfilNome').innerText=nome; document.getElementById('perfilEmail').innerText=emailUser; document.getElementById('perfilNasc').innerText=nascUser; document.getElementById('perfilNivel').innerText=nivel; document.getElementById('perfilProg').innerText=progresso+'%'; document.getElementById('perfilBar').style.width=progresso+'%'; document.getElementById('perfilAulas').innerText=hist.length; document.getElementById('perfilFav').innerText=favs.length; }
 function atribuirNivel(n){ nivel=n; atualizarUser(); let el=document.getElementById('nivelAluno'); if(el)el.innerText=n; alert('Nível '+n+' atribuído a '+nome); }
 function concluir(aula,prox){ hist.push(aula); progresso=Math.min(100,progresso+15); atualizarUser(); document.getElementById('histList').innerHTML=hist.map(h=>'<p>✅ '+h+' - Concluída</p>').join(''); alert('✅ '+aula+' concluída! +15%'); go(prox); }
 function fav(a){ if(!favs.includes(a))favs.push(a); document.getElementById('favList').innerHTML=favs.map(f=>'<p>❤️ '+f+'</p>').join(''); atualizarUser(); alert('Adicionado aos favoritos!'); }
-function sair(){ logado=false; nome='Visitante'; nivel='A aguardar atribuição'; progresso=0; hist=[]; favs=[]; atualizarUser(); go('inicio'); }
+function sair(){ logado=false; nome='Visitante'; nivel='A aguardar atribuição'; progresso=0; hist=[]; favs=[]; atualizarUser(); esconderPerfil(); go('inicio'); }
 function speak(t){ try{let u=new SpeechSynthesisUtterance(t); u.lang='en-US'; speechSynthesis.speak(u);}catch(e){alert(t)} }
 function enviarComent(){ let v=document.getElementById('coment').value; if(!v)return; document.getElementById('listaComent').innerHTML+='<p><b>'+nome+':</b> '+v+'</p>'; document.getElementById('coment').value=''; alert('Comentário enviado!'); }
 function enviarChat(){ let v=document.getElementById('chatMsg').value; if(!v)return; document.getElementById('chatBox').innerHTML+='<p><b>Tu:</b> '+v+'</p><p><b>Admin:</b> Recebido! Vou responder em breve. 👍</p>'; document.getElementById('listaMsgAdmin').innerHTML+='<p><b>'+nome+':</b> '+v+'</p>'; document.getElementById('chatMsg').value=''; }
@@ -219,45 +217,15 @@ function proxima(){ document.getElementById('qTitulo').innerText='2. Monta a fra
 function montarPalavras(){ let palavras=['I','want','to','learn','English','am','student']; document.getElementById('wordBank').innerHTML=palavras.map(w=>'<button onclick="addPalavra(this,\''+w+'\')">'+w+'</button>').join(''); document.getElementById('answerBox').innerHTML=''; }
 function addPalavra(btn,w){ btn.style.display='none'; document.getElementById('answerBox').innerHTML+='<span onclick="this.remove()">'+w+'</span>'; }
 function verificarFrase(){ let txt=[...document.querySelectorAll('#answerBox span')].map(s=>s.innerText).join(' '); if(txt==='I want to learn English'){ alert('🎉 Perfeito! +20 XP'); document.getElementById('progBar').style.width='100%'; document.getElementById('progTxt').innerText='100% • Concluído!'; concluir('Aula Prática - Duolingo','simples'); } else alert('Ainda não está certo. Ordem: I want to learn English'); }
-
-// ===== ADMIN =====
 const ADMIN_EMAIL='admin@naulangue.com'; const ADMIN_CODE='NT-ADMIN-2026';
 function loginAdmin(){ if(document.getElementById('adminEmail').value===ADMIN_EMAIL && document.getElementById('adminPass').value===ADMIN_CODE){ document.getElementById('adminLogin').classList.add('hide'); document.getElementById('adminPainel').classList.remove('hide'); alert('Bem-vindo Admin!'); } else alert('Código errado!'); }
 function sairAdmin(){ document.getElementById('adminLogin').classList.remove('hide'); document.getElementById('adminPainel').classList.add('hide'); }
-
-const OPCOES={
-  iniciante:[{v:'abecedario',t:'Abecedário'},{v:'dialogo',t:'Diálogo'},{v:'numeracao',t:'Numeração'},{v:'verbos',t:'Verbos'}],
-  curso:[{v:'basico',t:'Básico'},{v:'inter',t:'Intermediário'},{v:'medio',t:'Médio'}],
-  tela:[{v:'frase',t:'Frases do Dia'},{v:'pub',t:'Publicações'},{v:'anuncio',t:'Publicidade (Foto / PDF / Link)'}],
-  aprender:[{v:'pratica',t:'Aula Prática - Duolingo'},{v:'simples',t:'Aula Simples'}]
-};
+const OPCOES={ iniciante:[{v:'abecedario',t:'Abecedário'},{v:'dialogo',t:'Diálogo'},{v:'numeracao',t:'Numeração'},{v:'verbos',t:'Verbos'}], curso:[{v:'basico',t:'Básico'},{v:'inter',t:'Intermediário'},{v:'medio',t:'Médio'}], tela:[{v:'frase',t:'Frases do Dia'},{v:'pub',t:'Publicações'},{v:'anuncio',t:'Publicidade (Foto / PDF / Link)'}], aprender:[{v:'pratica',t:'Aula Prática - Duolingo'},{v:'simples',t:'Aula Simples'}] };
 function mudarGrupo(){ let g=document.getElementById('grupoPub').value; document.getElementById('opcaoPub').innerHTML=OPCOES[g].map(o=>`<option value="${o.v}">${o.t}</option>`).join(''); }
 mudarGrupo();
-
-function preverFicheiro(input){
-  let f=input.files[0]; if(!f)return;
-  tipoFicheiro=f.type.includes('pdf')?'pdf':'img';
-  let reader=new FileReader();
-  reader.onload=function(e){
-    ficheiroCarregado=e.target.result;
-    if(tipoFicheiro==='pdf') document.getElementById('previewFicheiro').innerHTML=`<p>📄 PDF carregado: <b>${f.name}</b> ✅<br><a href="${ficheiroCarregado}" target="_blank">Ver PDF</a></p>`;
-    else document.getElementById('previewFicheiro').innerHTML=`<img src="${ficheiroCarregado}" style="max-width:100%;border-radius:10px"><p>✅ Foto carregada: ${f.name}</p>`;
-  };
-  reader.readAsDataURL(f);
-}
-
+function preverFicheiro(input){ let f=input.files[0]; if(!f)return; tipoFicheiro=f.type.includes('pdf')?'pdf':'img'; let reader=new FileReader(); reader.onload=function(e){ ficheiroCarregado=e.target.result; if(tipoFicheiro==='pdf') document.getElementById('previewFicheiro').innerHTML=`<p>📄 PDF carregado: <b>${f.name}</b> ✅<br><a href="${ficheiroCarregado}" target="_blank">Ver PDF</a></p>`; else document.getElementById('previewFicheiro').innerHTML=`<img src="${ficheiroCarregado}" style="max-width:100%;border-radius:10px"><p>✅ Foto carregada: ${f.name}</p>`; }; reader.readAsDataURL(f); }
 function publicarAdmin(){
-  let titulo=document.getElementById('tituloPub').value||'Nova Aula';
-  let texto=document.getElementById('textoPub').value||'';
-  let opcao=document.getElementById('opcaoPub').value;
-  let link=document.getElementById('linkFicheiro').value.trim();
-  let clique=document.getElementById('linkClique').value.trim();
-  let ficheiro=ficheiroCarregado||link;
-  let isPdf=ficheiro&&(ficheiro.includes('.pdf')||tipoFicheiro==='pdf'||ficheiro.startsWith('data:application/pdf'));
-  let mediaHtml='';
-  if(ficheiro){ if(isPdf) mediaHtml=`<br><a href="${ficheiro}" target="_blank">📄 Abrir PDF</a>`; else mediaHtml=`<br><img src="${ficheiro}" style="max-width:100%;border-radius:10px;margin-top:8px">`; }
-  if(clique) mediaHtml+=`<br><a href="${clique}" target="_blank"><button class="btn btn-yellow">Ver Mais →</button></a>`;
-  let html=`<div class="lesson"><b>${titulo}</b><br>${texto}${mediaHtml}</div>`;
+  let titulo=document.getElementById('tituloPub').value||'Nova Aula'; let texto=document.getElementById('textoPub').value||''; let opcao=document.getElementById('opcaoPub').value; let link=document.getElementById('linkFicheiro').value.trim(); let clique=document.getElementById('linkClique').value.trim(); let ficheiro=ficheiroCarregado||link; let isPdf=ficheiro&&(ficheiro.includes('.pdf')||tipoFicheiro==='pdf'||ficheiro.startsWith('data:application/pdf')); let mediaHtml=''; if(ficheiro){ if(isPdf) mediaHtml=`<br><a href="${ficheiro}" target="_blank">📄 Abrir PDF</a>`; else mediaHtml=`<br><img src="${ficheiro}" style="max-width:100%;border-radius:10px;margin-top:8px">`; } if(clique) mediaHtml+=`<br><a href="${clique}" target="_blank"><button class="btn btn-yellow">Ver Mais →</button></a>`; let html=`<div class="lesson"><b>${titulo}</b><br>${texto}${mediaHtml}</div>`;
   if(opcao==='basico') document.getElementById('cursoBasico').innerHTML+=html;
   else if(opcao==='inter') document.getElementById('cursoInter').innerHTML+=html;
   else if(opcao==='medio') document.getElementById('cursoMedio').innerHTML+=html;
@@ -269,8 +237,7 @@ function publicarAdmin(){
   else if(opcao==='simples') document.getElementById('conteudoSimples').innerHTML+=html;
   else if(opcao==='frase'){ document.getElementById('frasesList').innerHTML+=html; document.getElementById('frasesDestaque').innerHTML=html; }
   else if(opcao==='pub'||opcao==='anuncio'){ pubs.push({t:titulo,x:texto+mediaHtml}); renderPubs(); }
-  document.getElementById('tituloPub').value=''; document.getElementById('textoPub').value=''; document.getElementById('linkFicheiro').value=''; document.getElementById('linkClique').value=''; document.getElementById('ficheiroGaleria').value=''; document.getElementById('previewFicheiro').innerHTML=''; ficheiroCarregado='';
-  alert('✅ Publicado em: '+document.getElementById('grupoPub').value.toUpperCase()+' - '+opcao); go('inicio');
+  document.getElementById('tituloPub').value=''; document.getElementById('textoPub').value=''; document.getElementById('linkFicheiro').value=''; document.getElementById('linkClique').value=''; document.getElementById('ficheiroGaleria').value=''; document.getElementById('previewFicheiro').innerHTML=''; ficheiroCarregado=''; alert('✅ Publicado em: '+document.getElementById('grupoPub').value.toUpperCase()+' - '+opcao); go('inicio');
 }
 function publicarFrase(){ let en=document.getElementById('fraseEn').value, pt=document.getElementById('frasePt').value; if(!en||!pt){alert('Preenche as duas frases');return} let h='<div class="lesson"><b>"'+en+'"</b><br>'+pt+' <button class="btn" onclick="speak(\''+en+'\')">🔊</button></div>'; document.getElementById('frasesList').innerHTML+=h; document.getElementById('frasesDestaque').innerHTML=h; document.getElementById('fraseEn').value=''; document.getElementById('frasePt').value=''; alert('✅ Frase publicada!'); }
 function atualizarFrase(){ let en=prompt('Nova frase em Inglês:','Good morning'); let pt=prompt('Tradução:','Bom dia'); if(en&&pt){ document.getElementById('frasesDestaque').innerHTML='<div class="lesson"><b>"'+en+'"</b><br>'+pt+'</div>'; alert('✅ Frase atualizada!'); } }
